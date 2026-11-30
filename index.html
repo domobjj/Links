@@ -42,8 +42,8 @@
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
 
-  .hero { position: relative; aspect-ratio: 1 / 1.08; overflow: hidden; }
-  .hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 52% 25%; }
+  .hero { position: relative; aspect-ratio: 1 / 1.02; overflow: hidden; }
+  .hero img { position: absolute; left: 0; bottom: 0; display: block; width: 100%; height: 118%; object-fit: cover; object-position: 52% 50%; }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 40%, var(--bg) 90%); }
 
   .id { position: relative; z-index: 1; margin-top: -4.6rem; text-align: center; }
@@ -57,14 +57,14 @@
 
   .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 1.5rem 0 0; padding: 0; list-style: none; }
   .socials a {
-    display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%;
+    display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
     background: var(--chip);
     box-shadow: 0 0 26px rgba(255, 255, 255, 0.14), 0 10px 24px rgba(0, 0, 0, 0.7);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
   }
   .socials a:active { transform: scale(0.93); }
   .socials a:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
-  .socials svg { width: 38px; height: 38px; }
+  .socials svg { width: 44px; height: 44px; }
   @media (hover: hover) { .socials a:hover { transform: scale(1.06); box-shadow: 0 0 34px rgba(255, 255, 255, 0.24), 0 10px 24px rgba(0, 0, 0, 0.7); } }
 
   .total {
@@ -73,6 +73,15 @@
     background: linear-gradient(180deg, #101215 0%, #060708 100%);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 0 22px rgba(255, 255, 255, 0.07);
   }
+  .breakdown { width: fit-content; margin: 1.3rem auto 0; }
+  .breakdown summary { list-style: none; cursor: pointer; margin: 0; }
+  .breakdown summary::-webkit-details-marker { display: none; }
+  .caret { width: 16px; height: 16px; align-self: center; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s ease; }
+  .breakdown[open] .caret { transform: rotate(180deg); }
+  .split { list-style: none; margin: 0.6rem auto 0; padding: 0.4rem 1.3rem; border: 1px solid var(--edge); border-radius: 20px; background: linear-gradient(180deg, #101215 0%, #060708 100%); }
+  .split li { display: flex; justify-content: space-between; gap: 2rem; padding: 0.55rem 0; font-size: 0.95rem; color: rgba(255,255,255,0.78); }
+  .split li + li { border-top: 1px solid var(--edge); }
+  .split b { font: italic 800 1.3rem/1 var(--display); color: var(--fg); }
   .total b { font: italic 800 1.5rem/1 var(--display); letter-spacing: 0.02em; color: var(--fg); }
 
   .tiles { display: grid; gap: 12px; margin: 2rem 0 0; }
@@ -126,7 +135,15 @@
     </ul>
 
     <!-- Total = Instagram 14.9K + Facebook 27,985 + YouTube 62.8K + TikTok 23.2K, read from the live profiles on Nov 29, 2026 -->
-    <p class="total"><b>128.9K</b> Total Followers</p>
+    <details class="breakdown">
+      <summary class="total"><b>128.9K</b> Total Followers <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ul class="split">
+        <li><span>YouTube</span><b>62.8K</b></li>
+        <li><span>Facebook</span><b>28.0K</b></li>
+        <li><span>TikTok</span><b>23.2K</b></li>
+        <li><span>Instagram</span><b>14.9K</b></li>
+      </ul>
+    </details>
 
     <nav class="tiles" aria-label="Links">
       <a class="tile" href="https://dilemmacards.com">
