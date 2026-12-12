@@ -481,6 +481,30 @@ section{padding-block:56px}
 .vwrap{position:relative}
 .vwrap video{cursor:pointer}
 .snd{position:absolute;left:8px;bottom:14px;background:rgba(11,15,20,.85);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.35em .8em;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer}
+
+/* mobile v5: even line breaks, centered text */
+@media (max-width:640px){
+  p,figcaption,.sub,.lede,.mile h3{text-wrap:pretty}
+  h1,h2,.earned h3,.tf header b{text-wrap:balance}
+  .hero h1{font-size:2.2rem;line-height:1.15}
+  .big-cta{font-size:.98rem;letter-spacing:0;padding:1em 1.1em}
+  .social.total{justify-content:center;text-align:center}
+  .socials{justify-items:center}
+  .hero-sub,.intro p{text-align:center}
+  .num{text-align:center}
+  .step h2,.myth h2,.get h2,.coach-head h2{max-width:none;text-align:center;line-height:1.2}
+  .sub,.lede{max-width:none;text-align:center}
+  .tf-total{display:flex;width:fit-content;margin-inline:auto;justify-content:center}
+  .rail-hint,.tf-note{text-align:center}
+  .times>div{text-align:center}
+  .phone .label{text-align:center}
+  .earned>.label,.earned h3,.earn-group>.label{text-align:center}
+  .earn-shots figcaption{text-align:center}
+  .label,.when{letter-spacing:.08em}
+  .mile h3{line-height:1.25}
+  .hl{padding:0 .08em}
+  .cta-note{text-align:center}
+}
 </style>
 
 <div class="topbar"><div class="wrap">
