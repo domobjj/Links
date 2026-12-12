@@ -509,6 +509,15 @@ section{padding-block:56px}
 /* 01: follower tags front and center */
 .screen .tag{font-size:1rem;letter-spacing:.02em;text-transform:none;padding:6px 12px;border-radius:10px;font-weight:800}
 @media (max-width:640px){.screen .tag{font-size:.88rem;padding:5px 9px;left:8px;top:8px}}
+
+/* 01: big follower-gain banners */
+.screen .tag{top:auto;bottom:0;left:0;right:0;width:auto;max-width:none;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 8px 16px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:rgba(239,100,97,.96);color:#fff}
+.screen .tag.good{background:rgba(61,220,132,.96);color:#06210f}
+.screen .tag b{font-size:2.6rem;line-height:1;letter-spacing:-.02em}
+@media (max-width:640px){.screen .tag{padding:10px 6px 12px;font-size:.62rem;left:0;top:auto}.screen .tag b{font-size:1.8rem}}
+.times{display:none}
+.edit-grid{grid-template-columns:1fr}
+.phones{max-width:560px;margin-inline:auto;width:100%}
 </style>
 
 <div class="topbar"><div class="wrap">
@@ -597,8 +606,8 @@ section{padding-block:56px}
       <div><b>6,000+</b><span class="label">from a story</span></div>
     </div>
     <div class="phones">
-      <div class="phone"><span class="label">Before</span><div class="screen bad"><img src="/book-a-call/img/reel-instructional.jpg?v=3" alt="Spinal misalignment instructional reel with 9,444 views"><span class="tag">+14 followers</span></div></div>
-      <div class="phone"><span class="label after">After</span><div class="screen"><img src="/book-a-call/img/reel-story.jpg?v=3" alt="Day 15 of Fighting BJJ Gym Owners episode with 1.4 million views"><span class="tag good">+6,000 followers</span></div></div>
+      <div class="phone"><span class="label">Before</span><div class="screen bad"><img src="/book-a-call/img/reel-instructional.jpg?v=3" alt="Spinal misalignment instructional reel with 9,444 views"><span class="tag"><b>+14</b>followers</span></div></div>
+      <div class="phone"><span class="label after">After</span><div class="screen"><img src="/book-a-call/img/reel-story.jpg?v=3" alt="Day 15 of Fighting BJJ Gym Owners episode with 1.4 million views"><span class="tag good"><b>+6,000</b>followers</span></div></div>
     </div>
   </div>
 </div></div></section>
