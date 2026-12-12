@@ -542,11 +542,11 @@ section{padding-block:56px}
   <div class="intro">
     <img class="cutout" src="/book-a-call/img/blue-belt-solo.jpg?v=3" alt="Domo in his gi with his new blue belt">
     <div>
-      <p><strong>93K followers</strong> as a white belt. Got banned. Rebuilt to <strong>18.9K in 4 months</strong>.</p>
+      <p><strong>93K followers</strong> as a white belt. Got banned. Rebuilt to <strong>19.1K in 4 months</strong>.</p>
       <div class="socials">
-        <div class="social"><span class="spfp"><img src="/book-a-call/img/pfp.jpg?v=3" alt=""><i class="ico ig">IG</i></span><div><b>18.9K</b><span>@domo.bjj2</span></div></div>
+        <div class="social"><span class="spfp"><img src="/book-a-call/img/pfp.jpg?v=3" alt=""><i class="ico ig">IG</i></span><div><b data-stat="instagram">19.1K</b><span>@domo.bjj2</span></div></div>
         <div class="social"><span class="spfp"><img src="/book-a-call/img/pfp.jpg?v=3" alt=""><i class="ico ig">IG</i></span><div><b>93K</b><span>@domo.bjj (banned)</span></div></div>
-        <div class="social total"><div><b>130K+</b><span>followers across YouTube, Facebook, TikTok &amp; IG</span><span class="split">YouTube 62.8K · Facebook 28K · TikTok 23.2K · IG 18.9K</span></div></div>
+        <div class="social total"><div><b data-stat="total-floor">130K+</b><span>followers across YouTube, Facebook, TikTok &amp; IG</span><span class="split">YouTube <span data-stat="youtube">62.8K</span> · Facebook <span data-stat="facebook">28.0K</span> · TikTok <span data-stat="tiktok">23.2K</span> · IG <span data-stat="instagram">19.1K</span></span></div></div>
       </div>
     </div>
   </div>
@@ -559,7 +559,7 @@ section{padding-block:56px}
   <p class="myth-quote"><span>Myth:</span> "I need a higher belt to grow."</p>
   <h2>Both channels, built <span class="hl">before my blue belt</span></h2>
 
-  <div class="track" role="img" aria-label="Timeline drawn as a belt: @domo.bjj grown to 93K and @domo.bjj2 grown to 18.9K, both as a white belt, from March 2025 to November 2026; blue belt on November 17, 2026; purple, brown and black belts not needed">
+  <div class="track" role="img" aria-label="Timeline drawn as a belt: @domo.bjj grown to 93K and @domo.bjj2 grown to 19.1K, both as a white belt, from March 2025 to November 2026; blue belt on November 17, 2026; purple, brown and black belts not needed">
     <div class="track-main">
       <div class="brackets" aria-hidden="true">
         <span class="br br-1"><i>@domo.bjj</i></span>
@@ -588,7 +588,7 @@ section{padding-block:56px}
     <div class="chap">
       <span class="chap-belt w"></span>
       <span class="when">White belt</span>
-      <b>0 → 18.9K</b><span>@domo.bjj2</span>
+      <b>0 → <span data-stat="instagram">19.1K</span></b><span>@domo.bjj2</span>
     </div>
     <div class="chap is-blue">
       <span class="chap-belt b"></span>
@@ -760,7 +760,7 @@ section{padding-block:56px}
     </div>
     <div class="mile m-blue">
       <span class="when">December 2026</span>
-      <h3>18.9K followers in 4 months.</h3>
+      <h3>19.1K followers in 4 months.</h3>
       <figure class="growth" style="margin-top:20px"><img src="/book-a-call/img/domo-bjj2-growth.jpg?v=3" alt="Instagram dashboard for @domo.bjj2: 18,883 followers, plus 15,424 net followers in the last 90 days" loading="lazy" decoding="async"><figcaption>+15,424 followers in 90 days</figcaption></figure>
     </div>
     <div class="mile">
@@ -846,6 +846,22 @@ section{padding-block:56px}
     document.querySelectorAll('video').forEach(v => { v.preload = 'metadata'; if (!v.classList.contains('vid')) v.play().catch(() => {}); });
   }
 })();
+</script>
+<script>
+// Live follower counts: stats.json is refreshed hourly by a GitHub Action. The numbers in the HTML are the fallback.
+fetch('/stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(s=>{
+  if(!s) return;
+  const k=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':n.toLocaleString('en-US');
+  const keys=['instagram','youtube','facebook','tiktok'];
+  if(!keys.every(x=>Number.isFinite(s[x]))) return;
+  const total=keys.reduce((a,x)=>a+s[x],0);
+  document.querySelectorAll('[data-stat]').forEach(el=>{
+    const t=el.dataset.stat;
+    if(keys.includes(t)) el.textContent=k(s[t]);
+    else if(t==='total') el.textContent=k(total);
+    else if(t==='total-floor') el.textContent=Math.floor(total/1e4)*10+'K+';
+  });
+}).catch(()=>{});
 </script>
 <footer class="site"><div class="wrap">© 2026 The Domo BJJ Method · Atlas Coaching LLC. Results vary and depend on your effort.</div></footer>
 
