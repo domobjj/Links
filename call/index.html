@@ -419,6 +419,47 @@ section{padding-block:56px}
   .track{margin-top:28px}
   .chapters{margin-top:20px}
 }
+
+/* mobile v3: less text, less scroll */
+.way p,.get-item p{display:none}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;border-top:0;margin-top:20px}
+.way{grid-template-columns:36px 1fr;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.way .badge{width:32px;height:32px;font-size:.8rem}
+.way h3{font-size:1.05rem}
+.get-list{gap:10px;margin-top:24px}
+.get-item{padding:16px 18px;grid-template-columns:auto 1fr;align-items:center;gap:12px}
+.get-item .badge{margin:0}
+.get-item h3{font-size:1.1rem}
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero h1{font-size:2.3rem}
+  .hero-sub{font-size:1.05rem;margin-top:10px}
+  .intro{gap:16px}
+  .cutout{width:140px}
+  .intro p{font-size:1.05rem}
+  .step h2,.myth h2,.coach-head h2,.get h2,.book h2{font-size:1.65rem}
+  .sub{font-size:1rem !important;margin-top:8px}
+  .mile h3{font-size:1.15rem}
+  .clip,.promo{max-width:200px}
+  .full-shot{max-width:260px}
+  .earn-shots,.more{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px}
+  .earn-shots figure{flex:0 0 72%;scroll-snap-align:start}
+  .more figure{flex:0 0 38%;scroll-snap-align:start}
+  .edit-grid{gap:20px;margin-top:20px}
+  .times{grid-template-columns:1fr 1fr}
+  .phones{gap:10px}
+  .tf-total{margin-top:16px;padding:8px 14px}
+  .tf-total span{font-size:.9rem}
+  .tf-rail{margin-top:16px}
+  .tf-nums .to{font-size:1.8rem}
+  .chapters .chap span:last-child{font-size:.82rem}
+  .myth .sub{margin-top:16px}
+  .fit{margin-top:24px;gap:10px}
+  .fit>div{padding:16px}
+  .facts{margin-top:16px}
+  .earned h3{font-size:1.4rem}
+  .quotes.vrail .vq{flex-basis:200px}
+}
 </style>
 
 <div class="topbar"><div class="wrap">
@@ -431,11 +472,11 @@ section{padding-block:56px}
 
 <header class="hero"><div class="wrap">
   <h1>How I Grew to <span class="c-cyan">93K Followers</span><br><span class="hl">as a White Belt</span></h1>
-  <p class="hero-sub">You don't need a black belt to build a BJJ brand. <span class="c-orange">You need a system.</span></p>
+  <p class="hero-sub">No black belt needed. <span class="c-orange">Just a system.</span></p>
   <div class="intro">
     <img class="cutout" src="img/blue-belt-solo.jpg" alt="Domo in his gi with his new blue belt">
     <div>
-      <p>I grew a <strong>93,000-follower</strong> BJJ page as a white belt. Then Instagram banned it. In August I started over from zero, and the new page hit <strong>almost 19,000 in 4 months</strong>. I didn't get my blue belt until November.</p>
+      <p><strong>93K followers</strong> as a white belt. Got banned. Rebuilt to <strong>19K in 4 months</strong>.</p>
       <div class="socials">
         <div class="social"><span class="spfp"><img src="img/pfp.jpg" alt=""><i class="ico ig">IG</i></span><div><b>18.9K</b><span>@domo.bjj2, since Aug</span></div></div>
         <div class="social"><span class="spfp"><img src="img/pfp.jpg" alt=""><i class="ico ig">IG</i></span><div><b>93K</b><span>@domo.bjj, first account</span></div></div>
@@ -444,7 +485,7 @@ section{padding-block:56px}
     </div>
   </div>
   <a class="big-cta" href="https://calendly.com/domobjj-cclo/call-with-domo-bjj" target="_blank" rel="noopener">Book your free strategy call <span aria-hidden="true">→</span></a>
-  <p class="cta-note">Free 45-minute call · you leave with a plan either way</p>
+  <p class="cta-note">Free 45-min call · leave with a plan</p>
   <div class="proof-badge"><small>all before my blue belt</small><b>▶ 100K+ followers</b></div>
 </div></header>
 
@@ -475,18 +516,18 @@ section{padding-block:56px}
   <div class="chapters">
     <div class="chap">
       <span class="chap-belt w"></span>
-      <span class="when">Mar 2025 → 2026 · white belt</span>
-      <b>0 → 93K</b><span>followers on @domo.bjj, then banned</span>
+      <span class="when">White belt</span>
+      <b>0 → 93K</b><span>@domo.bjj, then banned</span>
     </div>
     <div class="chap">
       <span class="chap-belt w"></span>
-      <span class="when">Aug → Nov 2026 · white belt</span>
-      <b>0 → 13K+</b><span>followers on @domo.bjj2 in about 3.5 months</span>
+      <span class="when">White belt</span>
+      <b>0 → 13K+</b><span>@domo.bjj2</span>
     </div>
     <div class="chap is-blue">
       <span class="chap-belt b"></span>
       <span class="when">Nov 17, 2026</span>
-      <b>Blue belt</b><span>promoted after both channels were built</span>
+      <b>Blue belt</b><span>after both channels</span>
     </div>
     <div class="chap is-ghost">
       <span class="chap-belt g"></span>
@@ -494,21 +535,21 @@ section{padding-block:56px}
       <b>0</b><span>upper belts needed</span>
     </div>
   </div>
-  <p class="sub">Every one of those 100K+ followers was earned as a white belt. Nobody follows a BJJ page for the rank. They follow for the hooks, the story and the consistency, and you can learn all three on day one.</p>
+  <p class="sub">People follow the content, not the rank.</p>
 </div></section>
 
 <section class="step panel"><div class="wrap"><div class="inner">
   <div class="num" aria-hidden="true">01</div>
   <h2>From instructionals nobody follows to <span class="hl">story series people binge</span></h2>
-  <p class="sub">Generic technique videos get scrolled past. Episodes with a story give people a reason to hit follow so they don't miss the next one.</p>
+  
   <div class="edit-grid">
     <div class="times">
-      <div class="old"><b>14</b><span class="label">followers from a generic instructional</span></div>
-      <div><b>6,000+</b><span class="label">followers from one story episode</span></div>
+      <div class="old"><b>14</b><span class="label">followers · tutorial</span></div>
+      <div><b>6,000+</b><span class="label">followers · story</span></div>
     </div>
     <div class="phones">
-      <div class="phone"><span class="label">Before: generic instructional</span><div class="screen bad"><img src="img/reel-instructional.jpg" alt="Spinal misalignment instructional reel with 9,444 views"><span class="tag">9.4K views · 14 followers</span></div></div>
-      <div class="phone"><span class="label after">After: story series</span><div class="screen"><img src="img/reel-story.jpg" alt="Day 15 of Fighting BJJ Gym Owners episode with 1.4 million views"><span class="tag good">1.4M views · 6,000+ followers</span></div></div>
+      <div class="phone"><span class="label">Before</span><div class="screen bad"><img src="img/reel-instructional.jpg" alt="Spinal misalignment instructional reel with 9,444 views"><span class="tag">9.4K views · 14 followers</span></div></div>
+      <div class="phone"><span class="label after">After</span><div class="screen"><img src="img/reel-story.jpg" alt="Day 15 of Fighting BJJ Gym Owners episode with 1.4 million views"><span class="tag good">1.4M views · 6,000+ followers</span></div></div>
     </div>
   </div>
 </div></div></section>
@@ -516,7 +557,7 @@ section{padding-block:56px}
 <section class="step"><div class="wrap">
   <div class="num" aria-hidden="true">02</div>
   <h2>Find your lane in BJJ content, and <span class="hl">know exactly what to post</span></h2>
-  <p class="sub">Real clients, real accounts. Here's where they started and where they are now.</p>
+  
   <div class="tf-total"><b>+100K</b><span>followers gained by these 6 clients</span></div>
   <div class="tf-rail" tabindex="0" aria-label="Client transformations, swipe sideways">
     <article class="tf">
@@ -574,14 +615,14 @@ section{padding-block:56px}
       <div class="tf-bars" aria-hidden="true"><div class="bar b"><i style="width:10%"></i></div><div class="bar a"><i style="width:100%"></i></div></div>
     </article>
   </div>
-  <p class="rail-hint">Swipe for more transformations →</p>
-  <p class="tf-note">Rob and Lucas finished the program a while ago. "Today" shows where their pages are now.</p>
+  <p class="rail-hint">Swipe →</p>
+  <p class="tf-note">"Today" = their page now.</p>
 </div></section>
 
 <section class="step"><div class="wrap">
   <div class="num" aria-hidden="true">03</div>
   <h2>Turn your views into income, without needing 100K followers</h2>
-  <p class="sub">You don't need a massive following. These are the 5 ways BJJ creators get paid:</p>
+  
   <div class="ways">
     <div class="way"><span class="badge">1</span><div><h3>Brand partnerships</h3><p>Gi, rashguard, supplement and gear brands pay per video, plus view bonuses.</p></div></div>
     <div class="way"><span class="badge">2</span><div><h3>Sell your own physical or digital products</h3><p>Instructionals, guides and physical products like Dilemma Cards.</p></div></div>
@@ -637,35 +678,35 @@ section{padding-block:56px}
   <div class="timeline">
     <div class="mile">
       <span class="when">March 2025</span>
-      <h3>Started posting as a brand-new white belt, with zero followers</h3>
-      <figure class="clip"><video src="img/first-video-pendulum.mp4" poster="img/first-video-poster.jpg" autoplay muted loop playsinline aria-label="Domo's first pendulum sweep video"></video><figcaption>One of my first-ever posts on @domo.bjj: a pendulum sweep</figcaption></figure>
+      <h3>Started posting. White belt, 0 followers.</h3>
+      <figure class="clip"><video src="img/first-video-pendulum.mp4" poster="img/first-video-poster.jpg" autoplay muted loop playsinline aria-label="Domo's first pendulum sweep video"></video><figcaption>One of my first posts</figcaption></figure>
     </div>
     <div class="mile">
       <span class="when">Under 1.5 years later</span>
-      <h3>Grew my first page to 93,000 followers, still a white belt</h3>
+      <h3>93K followers. Still a white belt.</h3>
       <img class="full-shot" src="img/domo-bjj-90k.jpg" alt="The @domo.bjj Instagram profile at 90K followers">
     </div>
     <div class="mile m-ban">
       <span class="when">Then</span>
-      <h3>Instagram banned the account. 93K followers, gone overnight.</h3>
+      <h3>Banned. 93K followers, gone overnight.</h3>
     </div>
     <div class="mile">
       <span class="when">August 2026</span>
-      <h3>Started over from zero with @domo.bjj2</h3>
+      <h3>Started over from 0 on @domo.bjj2</h3>
     </div>
     <div class="mile m-blue">
       <span class="when">November 17, 2026</span>
-      <h3>Promoted to blue belt, with 13K+ followers on @domo.bjj2 already earned as a white belt</h3>
-      <figure class="promo"><video src="img/blue-belt-promotion.mp4" poster="img/blue-belt-promotion.jpg" autoplay muted loop playsinline aria-label="Domo's coach tying on his blue belt"></video><figcaption>The moment my coach tied on my blue belt</figcaption></figure>
+      <h3>Blue belt. 13K+ followers already in.</h3>
+      <figure class="promo"><video src="img/blue-belt-promotion.mp4" poster="img/blue-belt-promotion.jpg" autoplay muted loop playsinline aria-label="Domo's coach tying on his blue belt"></video></figure>
     </div>
     <div class="mile m-blue">
       <span class="when">December 2026</span>
-      <h3>Almost 19,000 followers in 4 months, using the same system</h3>
-      <figure class="growth" style="margin-top:20px"><img src="img/domo-bjj2-growth.jpg" alt="Instagram dashboard for @domo.bjj2: 18,883 followers, plus 15,424 net followers in the last 90 days"><figcaption>+15,424 net followers in the last 90 days, from Instagram's own dashboard</figcaption></figure>
+      <h3>19K followers in 4 months.</h3>
+      <figure class="growth" style="margin-top:20px"><img src="img/domo-bjj2-growth.jpg" alt="Instagram dashboard for @domo.bjj2: 18,883 followers, plus 15,424 net followers in the last 90 days"><figcaption>+15,424 followers in 90 days</figcaption></figure>
     </div>
     <div class="mile">
       <span class="when">Now</span>
-      <h3>I've helped 10+ BJJ creators grow their pages and start getting paid</h3>
+      <h3>10+ BJJ creators coached.</h3>
       <div class="more">
         <figure><img class="shot" src="img/carson.jpg" alt="@carsahh with 19.6K followers"><figcaption><b>19.6K</b> @carsahh</figcaption></figure>
         <figure><img class="shot" src="img/medvinsky.jpg" alt="@joshmedvinsky with 15.8K followers"><figcaption><b>15.8K</b> @joshmedvinsky</figcaption></figure>
@@ -675,7 +716,7 @@ section{padding-block:56px}
       </div>
     </div>
     <div class="mile">
-      <h3>A system any grappler can run, even if you've never posted before</h3>
+      <h3>In their words</h3>
       <div class="quotes vrail" tabindex="0" aria-label="Client video testimonials, scroll sideways">
         <div class="quote vq"><video class="vid" src="img/t-rob.mp4" poster="img/t-rob.jpg" controls muted playsinline preload="metadata" aria-label="Rob's video testimonial"></video><span class="who">Rob</span><span class="handle">@robhoughton.bjj</span></div>
         <div class="quote vq"><video class="vid" src="img/t-lucas.mp4" poster="img/t-lucas.jpg" controls muted playsinline preload="metadata" aria-label="Lucas's video testimonial"></video><span class="who">Lucas</span><span class="handle">@lucasjamesbjj</span></div>
@@ -699,19 +740,18 @@ section{padding-block:56px}
 
 <section class="book" id="book"><div class="wrap">
   <h2>Book your <span class="hl">free strategy call</span></h2>
-  <p class="sub">We'll break down what's holding your page back, map out your plan, and see if working together makes sense.</p>
+  <p class="sub">Find what's holding your page back. Leave with a plan.</p>
   <div class="facts"><span>45 minutes</span><span>Google Meet</span><span>Free</span><span class="limit">Only 5 new clients a month</span></div>
   <div class="fit">
     <div><h3>Book if you</h3><ul>
-      <li>Train BJJ or another combat sport, at any belt, and post (or want to)</li>
-      <li>Want a loyal audience, not just random views</li>
-      <li>Are ready to put in about an hour a day</li>
+      <li>Train BJJ, any belt</li>
+      <li>Want to grow and get paid</li>
+      <li>Can give it an hour a day</li>
     </ul></div>
     <div><h3>Don't book if you</h3><ul>
-      <li>Want to buy followers or engagement</li>
-      <li>Aren't willing to post consistently</li>
-      <li>Just want free advice with no plan to act</li>
-    </ul></div>
+      <li>Want bought followers</li>
+      <li>Won't post consistently</li>
+          </ul></div>
   </div>
   <a class="big-cta" href="https://calendly.com/domobjj-cclo/call-with-domo-bjj" target="_blank" rel="noopener">Pick a time <span aria-hidden="true">→</span></a>
 </div></section>
