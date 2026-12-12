@@ -112,6 +112,10 @@
 
   footer { margin: 2.4rem 0 0; padding-bottom: 2rem; text-align: center; color: var(--muted); font-size: 0.78rem; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .tile.cta { border: 1.5px solid transparent; background: linear-gradient(#0b0c0e, #0b0c0e) padding-box, linear-gradient(90deg, var(--sky), var(--pink)) border-box; }
+  .cta-icon { display: grid; place-items: center; background: linear-gradient(135deg, var(--sky), var(--pink)); }
+  .cta-icon svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tile-title small { display: block; margin-top: 2px; font-size: 0.82rem; font-weight: 500; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -136,16 +140,22 @@
 
     <!-- Total = Instagram 14.9K + Facebook 27,985 + YouTube 62.8K + TikTok 23.2K, read from the live profiles on Nov 29, 2026 -->
     <details class="breakdown">
-      <summary class="total"><b>128.9K</b> Total Followers <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <summary class="total"><b>132.9K</b> Total Followers <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
       <ul class="split">
         <li><span>YouTube</span><b>62.8K</b></li>
         <li><span>Facebook</span><b>28.0K</b></li>
         <li><span>TikTok</span><b>23.2K</b></li>
-        <li><span>Instagram</span><b>14.9K</b></li>
+        <li><span>Instagram</span><b>18.9K</b></li>
       </ul>
     </details>
 
     <nav class="tiles" aria-label="Links">
+      <a class="tile cta" href="/call/">
+        <span class="thumb cta-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/></svg></span>
+        <span class="tile-title">Book a Free Strategy Call<small>Grow your BJJ page at any belt</small></span>
+        <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+      </a>
+
       <a class="tile" href="https://dilemmacards.com">
         <span class="thumb"><img alt="" src="data:image/webp;base64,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"></span>
         <span class="tile-title">BJJ Dilemma Cards</span>
