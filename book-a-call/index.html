@@ -609,6 +609,11 @@ html,body{overflow-x:clip}
 .belt-ico.black rect:first-child{stroke:rgba(255,255,255,.35)}
 .belt-row .belt-ico{width:56px}
 @media (max-width:700px){.belt-ico{width:90px}.belt-row .belt-ico{width:46px}}
+
+/* 01: compact follower pills at the top, view counts stay visible */
+.screen .tag{top:10px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);flex-direction:row;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;font-size:.68rem;letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.screen .tag b{font-size:1.3rem;letter-spacing:-.01em}
+@media (max-width:640px){.screen .tag{top:8px;padding:4px 9px;font-size:.58rem;gap:4px}.screen .tag b{font-size:1rem}}
 </style>
 
 <div class="topbar"><div class="wrap">
@@ -665,7 +670,7 @@ html,body{overflow-x:clip}
 
 <section class="step panel"><div class="wrap"><div class="inner">
   <div class="num" aria-hidden="true">01</div>
-  <h2>From instructionals nobody follows to <span class="hl">story series people binge</span></h2>
+  <h2>From boring instructionals to <span class="hl">series people binge</span></h2>
   
   <div class="edit-grid">
     <div class="times">
