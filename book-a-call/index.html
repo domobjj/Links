@@ -568,6 +568,19 @@ html,body{overflow-x:clip}
 .timeline.tl-anim .mile:not(.lit)::before{opacity:.35;transform:scale(.7);filter:grayscale(1);box-shadow:none}
 .timeline.tl-anim .mile.lit::before{transform:scale(1)}
 @media (max-width:640px){.timeline::after{left:8px}}
+
+/* belt section v2: minimal */
+.wb{display:flex;align-items:stretch;max-width:760px;margin:28px auto 0;border-radius:10px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.wb-belt{flex:1;display:flex;align-items:center;justify-content:space-around;gap:16px;padding:22px 68px 22px 20px;background:#f4f4f2;color:#111;position:relative}
+.wb-stat{display:grid;text-align:center;gap:2px}
+.wb-stat b{font-size:clamp(1.9rem,5vw,2.8rem);font-weight:800;line-height:1;color:#111}
+.wb-stat span{font-size:.85rem;color:#444;font-weight:600}
+.wb-knot{position:absolute;right:22px;top:0;bottom:0;width:28px;background:#111}
+.wb-blue{display:grid;align-content:center;text-align:center;gap:2px;padding:16px 22px;background:#2f6fd6;color:#fff}
+.wb-blue b{font-size:1.15rem;font-weight:800}
+.wb-blue span{font-size:.8rem;opacity:.9}
+.myth .sub{margin-top:18px}
+@media (max-width:640px){.wb{flex-direction:column}.wb-belt{padding:18px 54px 18px 12px}.wb-knot{right:16px;width:22px}.wb-blue{padding:10px;display:flex;justify-content:center;align-items:baseline;gap:8px}}
 </style>
 
 <div class="topbar"><div class="wrap">
@@ -598,52 +611,16 @@ html,body{overflow-x:clip}
 </div></header>
 
 <section class="myth"><div class="wrap">
-  <p class="myth-quote"><span>Myth:</span> "I need a higher belt to grow."</p>
-  <h2>Both channels, built <span class="hl">before my blue belt</span></h2>
-
-  <div class="track" role="img" aria-label="Timeline drawn as a belt: @domo.bjj grown to 93K and @domo.bjj2 grown to 19.1K, both as a white belt, from March 2025 to November 2026; blue belt on November 17, 2026; purple, brown and black belts not needed">
-    <div class="track-main">
-      <div class="brackets" aria-hidden="true">
-        <span class="br br-1"><i>@domo.bjj</i></span>
-        <span class="br br-2"><i>@domo.bjj2</i></span>
-      </div>
-      <div class="beltbar" aria-hidden="true">
-        <span class="seg-white"><span class="knot"></span></span>
-        <span class="ban" title="Banned">✕</span>
-        <span class="seg-blue"></span>
-      </div>
-      <div class="ticks" aria-hidden="true"><span>Mar 2025</span><span class="t-now">Blue · Nov 17, 2026</span></div>
+  <h2>Built both channels <span class="hl">as a white belt</span></h2>
+  <div class="wb" role="img" aria-label="White belt: 93K followers on @domo.bjj and 19.1K on @domo.bjj2. Blue belt after 3 years.">
+    <div class="wb-belt">
+      <div class="wb-stat"><b>93K</b><span>@domo.bjj</span></div>
+      <div class="wb-stat"><b><span data-stat="instagram">19.1K</span></b><span>@domo.bjj2</span></div>
+      <span class="wb-knot" aria-hidden="true"></span>
     </div>
-    <div class="ghosts" aria-hidden="true">
-      <span class="ghost-label">Not needed</span>
-      <div class="ghost-belts"><span class="gb gb-purple"></span><span class="gb gb-brown"></span><span class="gb gb-black"></span></div>
-      <span class="ghost-names">Purple · Brown · Black</span>
-    </div>
+    <div class="wb-blue"><b>Blue belt</b><span>after 3 years</span></div>
   </div>
-
-  <div class="chapters">
-    <div class="chap">
-      <span class="chap-belt w"></span>
-      <span class="when">White belt</span>
-      <b>0 → 93K</b><span>@domo.bjj, then banned</span>
-    </div>
-    <div class="chap">
-      <span class="chap-belt w"></span>
-      <span class="when">White belt</span>
-      <b>0 → <span data-stat="instagram">19.1K</span></b><span>@domo.bjj2</span>
-    </div>
-    <div class="chap is-blue">
-      <span class="chap-belt b"></span>
-      <span class="when">Nov 17, 2026</span>
-      <b>Blue belt</b><span>after both channels</span>
-    </div>
-    <div class="chap is-ghost">
-      <span class="chap-belt g"></span>
-      <span class="when">Purple · Brown · Black</span>
-      <b>0</b><span>upper belts needed</span>
-    </div>
-  </div>
-  <p class="sub">People follow the content, not the rank.</p>
+  <p class="sub">No upper belt needed to have authority.</p>
 </div></section>
 
 <section class="step panel"><div class="wrap"><div class="inner">
