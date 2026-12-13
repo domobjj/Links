@@ -614,6 +614,18 @@ html,body{overflow-x:clip}
 .screen .tag{top:10px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);flex-direction:row;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;font-size:.68rem;letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 .screen .tag b{font-size:1.3rem;letter-spacing:-.01em}
 @media (max-width:640px){.screen .tag{top:8px;padding:4px 9px;font-size:.58rem;gap:4px}.screen .tag b{font-size:1rem}}
+
+/* 01: before/after contrast */
+.phones{display:grid;grid-template-columns:.82fr auto 1fr;align-items:center;gap:16px;max-width:720px}
+.phone{min-width:0}
+.phones .phone:first-of-type .screen{filter:saturate(.55) brightness(.88);box-shadow:0 0 0 2px rgba(239,100,97,.75)}
+.phones .phone:last-of-type .screen{box-shadow:0 0 0 3px #3ddc84,0 0 44px rgba(61,220,132,.35)}
+.phones .phone .label.after{color:#3ddc84}
+.vs{display:grid;justify-items:center;gap:6px;text-align:center}
+.vs span{width:46px;height:46px;border-radius:50%;background:#3ddc84;color:#06210f;display:grid;place-items:center;font-weight:800;font-size:1.35rem;box-shadow:0 0 22px rgba(61,220,132,.45)}
+.vs b{font-size:1.7rem;font-weight:800;color:#3ddc84;line-height:1}
+.vs em{font-style:normal;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;max-width:7em}
+@media (max-width:640px){.phones{gap:8px}.vs{gap:4px}.vs span{width:30px;height:30px;font-size:1rem}.vs b{font-size:1.05rem}.vs em{font-size:.5rem;letter-spacing:.06em;max-width:6em}.phones .phone .label{font-size:.62rem;letter-spacing:.06em}}
 </style>
 
 <div class="topbar"><div class="wrap">
@@ -678,8 +690,9 @@ html,body{overflow-x:clip}
       <div><b>6,000+</b><span class="label">from a story</span></div>
     </div>
     <div class="phones">
-      <div class="phone"><span class="label">Before</span><div class="screen bad"><img src="/book-a-call/img/reel-instructional.jpg?v=3" alt="Spinal misalignment instructional reel with 9,444 views" loading="lazy" decoding="async"><span class="tag"><b>+14</b>followers</span></div></div>
-      <div class="phone"><span class="label after">After</span><div class="screen"><img src="/book-a-call/img/reel-story.jpg?v=3" alt="Day 15 of Fighting BJJ Gym Owners episode with 1.4 million views" loading="lazy" decoding="async"><span class="tag good"><b>+6,000</b>followers</span></div></div>
+      <div class="phone"><span class="label">Before · tutorial</span><div class="screen bad"><img src="/book-a-call/img/reel-instructional.jpg?v=3" alt="Spinal misalignment instructional reel with 9,444 views" loading="lazy" decoding="async"><span class="tag"><b>+14</b>followers</span></div></div>
+      <div class="vs" aria-hidden="true"><span>→</span><b>428×</b><em>more followers</em></div>
+      <div class="phone"><span class="label after">After · story</span><div class="screen"><img src="/book-a-call/img/reel-story.jpg?v=3" alt="Day 15 of Fighting BJJ Gym Owners episode with 1.4 million views" loading="lazy" decoding="async"><span class="tag good"><b>+6,000</b>followers</span></div></div>
     </div>
   </div>
 </div></div></section>
