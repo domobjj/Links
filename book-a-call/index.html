@@ -555,6 +555,19 @@ html,body{overflow-x:clip}
   .step h2,.myth h2,.get h2{font-size:6.4vw}
   .earned h3{font-size:6.6vw}
 }
+
+/* dec 13b: sponsor logos + scroll-drawn timeline */
+.swag-grid li{grid-template-columns:120px 1fr}
+.swag-grid li::before{content:none}
+.swag-grid li[data-mark]::before{content:attr(data-mark)}
+.swag-logo{grid-row:1/3;height:48px;width:auto;max-width:120px;object-fit:contain;object-position:left center;border-radius:10px;display:block}
+.timeline{--tl:1}
+.timeline::after{content:"";position:absolute;left:14px;top:12px;bottom:12px;width:4px;border-radius:2px;background:linear-gradient(180deg,var(--pink),var(--violet) 60%,#4169e1);clip-path:inset(0 0 calc((1 - var(--tl)) * 100%) 0);box-shadow:0 0 12px rgba(106,92,240,.55)}
+.timeline.tl-anim::before{background:rgba(255,255,255,.12)}
+.mile::before{z-index:1;transition:transform .35s ease,opacity .35s ease,filter .35s ease}
+.timeline.tl-anim .mile:not(.lit)::before{opacity:.35;transform:scale(.7);filter:grayscale(1);box-shadow:none}
+.timeline.tl-anim .mile.lit::before{transform:scale(1)}
+@media (max-width:640px){.timeline::after{left:8px}}
 </style>
 
 <div class="topbar"><div class="wrap">
@@ -762,15 +775,16 @@ html,body{overflow-x:clip}
   <div class="swag">
     <span class="label">Paid in gear</span>
     <h3>Things sponsors have given me</h3>
-    <!-- To add a sponsor: copy one <li> line, change data-mark (1-2 letters), the brand and the items. -->
+    <!-- To add a sponsor: copy one <li> line. Use <img class="swag-logo" ...> for a logo, or data-mark="AB" on the <li> for letters. -->
     <ul class="swag-grid">
-      <li data-mark="G"><b>Gold BJJ</b><span>Rash guard set · Backpack · Water bottle</span></li>
-      <li data-mark="BS"><b>BJJ Sesh</b><span>6 rash guard kits</span></li>
-      <li data-mark="X"><b>XMARTIAL</b><span>2 rash guards</span></li>
+      <li><img class="swag-logo" src="/book-a-call/img/logo-gold.png?v=1" alt="Gold BJJ logo" width="217" height="96" loading="lazy" decoding="async"><b>Gold BJJ</b><span>Rash guard set · Backpack · Water bottle</span></li>
+      <li><img class="swag-logo" src="/book-a-call/img/logo-bjjsesh.png?v=1" alt="BJJ Sesh logo" width="208" height="96" loading="lazy" decoding="async"><b>BJJ Sesh</b><span>6 rash guard kits</span></li>
+      <li><img class="swag-logo" src="/book-a-call/img/logo-xmartial.png?v=1" alt="XMARTIAL logo" width="306" height="96" loading="lazy" decoding="async"><b>XMARTIAL</b><span>2 rash guards</span></li>
+      <li><img class="swag-logo" src="/book-a-call/img/logo-defense.png?v=1" alt="Defense Soap logo" width="336" height="96" loading="lazy" decoding="async"><b>Defense Soap</b><span>Wash kit</span></li>
       <li data-mark="GG"><b>Grapple Guard</b><span>Body wash · Rash guard</span></li>
       <li data-mark="CR"><b>Clean Roller BJJ</b><span>Laundry cleaning agent</span></li>
-      <li data-mark="TI"><b>Tap In</b><span>Tournament entry, paid for</span></li>
-      <li data-mark="JI"><b>JiuJitsuInsurance.com</b><span>Tournament entry, paid for</span></li>
+      <li><img class="swag-logo" src="/book-a-call/img/logo-tapin.png?v=1" alt="Tap In logo" width="96" height="96" loading="lazy" decoding="async"><b>Tap In</b><span>Tournament entry, paid for</span></li>
+      <li><img class="swag-logo" src="/book-a-call/img/logo-jji.png?v=1" alt="JiuJitsuInsurance.com logo" width="95" height="96" loading="lazy" decoding="async"><b>JiuJitsuInsurance.com</b><span>Tournament entry, paid for</span></li>
     </ul>
   </div>
 </div></section>
@@ -905,6 +919,27 @@ fetch('/stats.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(s=>{
     else if(t==='total-floor') el.textContent=Math.floor(total/1e4)*10+'K+';
   });
 }).catch(()=>{});
+</script>
+<script>
+// Timeline bar draws in as the visitor scrolls; dots light up as the bar reaches them.
+(() => {
+  const tl = document.querySelector('.timeline');
+  if (!tl || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const miles = [...tl.querySelectorAll('.mile')];
+  tl.classList.add('tl-anim');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = tl.getBoundingClientRect(), mark = innerHeight * 0.6;
+    const p = Math.min(1, Math.max(0, (mark - r.top - 12) / (r.height - 24)));
+    tl.style.setProperty('--tl', p.toFixed(4));
+    miles.forEach(m => m.classList.toggle('lit', m.getBoundingClientRect().top + 16 <= mark));
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+})();
 </script>
 <footer class="site"><div class="wrap">© 2026 The Domo BJJ Method · Atlas Coaching LLC. Results vary and depend on your effort.</div></footer>
 
