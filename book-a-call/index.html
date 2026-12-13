@@ -582,6 +582,28 @@ html,body{overflow-x:clip}
 .myth .sub{margin-top:18px}
 @media (max-width:640px){.wb{flex-direction:column}.wb-belt{padding:18px 54px 18px 12px}.wb-knot{right:16px;width:22px}.wb-blue{padding:10px;display:flex;justify-content:center;align-items:baseline;gap:8px}}
 .wb-stat b span[data-stat],.wb-stat b span{font-size:inherit !important;color:inherit !important;font-weight:inherit !important;letter-spacing:inherit !important}
+
+/* belt section v3: rank ladder */
+.ladder{display:grid;grid-template-columns:2fr auto 1fr auto 1fr;align-items:stretch;gap:12px;max-width:920px;margin:28px auto 0}
+.rung{border:1px solid var(--line);border-radius:16px;padding:18px 14px;display:grid;justify-items:center;align-content:center;gap:6px;background:var(--card);text-align:center}
+.rung.is-me{background:linear-gradient(180deg,rgba(255,255,255,.08),var(--card));border:2px solid #f4f4f2;box-shadow:0 0 30px rgba(255,255,255,.12)}
+.rung.blue{border-color:rgba(47,111,214,.7);background:linear-gradient(180deg,rgba(47,111,214,.16),var(--card))}
+.rung.ghost{opacity:.55;border-style:dashed}
+.rung>b{font-size:1.1rem;font-weight:800}
+.rung em{font-style:normal;color:var(--muted);font-size:.88rem}
+.rung.is-me em{color:var(--gold);font-weight:700}
+.belt-ico{width:88px;height:auto;display:block}
+.belt-ico.black{--bar:#c8261f}
+.belt-ico rect,.belt-ico path{stroke-width:1.5}
+.belt-row{display:flex;gap:6px}
+.belt-row .belt-ico{width:52px}
+.rung-stats{display:flex;gap:26px;margin:6px 0 2px}
+.rung-stats>div{display:grid;gap:2px}
+.rung-stats strong{font-size:clamp(1.9rem,4vw,2.5rem);font-weight:800;line-height:1;color:var(--fg)}
+.rung-stats strong span{font-size:inherit !important;color:inherit !important;font-weight:inherit !important}
+.rung-stats>div>span{font-size:.8rem;color:var(--muted)}
+.step-arrow{align-self:center;color:var(--muted);font-size:1.4rem}
+@media (max-width:700px){.ladder{grid-template-columns:1fr;gap:6px}.step-arrow{justify-self:center;transform:rotate(90deg);line-height:1}.rung{padding:14px}}
 </style>
 
 <div class="topbar"><div class="wrap">
@@ -613,13 +635,25 @@ html,body{overflow-x:clip}
 
 <section class="myth"><div class="wrap">
   <h2>Built both channels <span class="hl">as a white belt</span></h2>
-  <div class="wb" role="img" aria-label="White belt: 93K followers on @domo.bjj and 19.1K on @domo.bjj2. Blue belt after 3 years.">
-    <div class="wb-belt">
-      <div class="wb-stat"><b>93K</b><span>@domo.bjj</span></div>
-      <div class="wb-stat"><b><span data-stat="instagram">19.1K</span></b><span>@domo.bjj2</span></div>
-      <span class="wb-knot" aria-hidden="true"></span>
+  <div class="ladder">
+    <div class="rung is-me">
+      <svg class="belt-ico " viewBox="0 0 120 52" aria-hidden="true" style="color:#f4f4f2"><rect x="2" y="12" width="116" height="14" rx="2" fill="currentColor" stroke="rgba(0,0,0,.35)"/><rect x="88" y="12" width="12" height="14" fill="var(--bar,#111)"/><path d="M50 26 L40 50 L52 50 L58 28 Z M70 26 L80 50 L68 50 L62 28 Z" fill="currentColor" stroke="rgba(0,0,0,.35)"/><rect x="48" y="8" width="24" height="22" rx="3" fill="currentColor" stroke="rgba(0,0,0,.45)"/></svg>
+      <b>White belt</b>
+      <div class="rung-stats"><div><strong>93K</strong><span>@domo.bjj</span></div><div><strong><span data-stat="instagram">19.1K</span></strong><span>@domo.bjj2</span></div></div>
+      <em>Both channels built here</em>
     </div>
-    <div class="wb-blue"><b>Blue belt</b><span>after 3 years</span></div>
+    <span class="step-arrow" aria-hidden="true">→</span>
+    <div class="rung blue">
+      <svg class="belt-ico " viewBox="0 0 120 52" aria-hidden="true" style="color:#2f6fd6"><rect x="2" y="12" width="116" height="14" rx="2" fill="currentColor" stroke="rgba(0,0,0,.35)"/><rect x="88" y="12" width="12" height="14" fill="var(--bar,#111)"/><path d="M50 26 L40 50 L52 50 L58 28 Z M70 26 L80 50 L68 50 L62 28 Z" fill="currentColor" stroke="rgba(0,0,0,.35)"/><rect x="48" y="8" width="24" height="22" rx="3" fill="currentColor" stroke="rgba(0,0,0,.45)"/></svg>
+      <b>Blue belt</b>
+      <em>Promoted after 3 years</em>
+    </div>
+    <span class="step-arrow" aria-hidden="true">→</span>
+    <div class="rung ghost">
+      <div class="belt-row"><svg class="belt-ico " viewBox="0 0 120 52" aria-hidden="true" style="color:#7b4fc9"><rect x="2" y="12" width="116" height="14" rx="2" fill="currentColor" stroke="rgba(0,0,0,.35)"/><rect x="88" y="12" width="12" height="14" fill="var(--bar,#111)"/><path d="M50 26 L40 50 L52 50 L58 28 Z M70 26 L80 50 L68 50 L62 28 Z" fill="currentColor" stroke="rgba(0,0,0,.35)"/><rect x="48" y="8" width="24" height="22" rx="3" fill="currentColor" stroke="rgba(0,0,0,.45)"/></svg><svg class="belt-ico " viewBox="0 0 120 52" aria-hidden="true" style="color:#7a4a2a"><rect x="2" y="12" width="116" height="14" rx="2" fill="currentColor" stroke="rgba(0,0,0,.35)"/><rect x="88" y="12" width="12" height="14" fill="var(--bar,#111)"/><path d="M50 26 L40 50 L52 50 L58 28 Z M70 26 L80 50 L68 50 L62 28 Z" fill="currentColor" stroke="rgba(0,0,0,.35)"/><rect x="48" y="8" width="24" height="22" rx="3" fill="currentColor" stroke="rgba(0,0,0,.45)"/></svg><svg class="belt-ico black" viewBox="0 0 120 52" aria-hidden="true" style="color:#1c1c1c"><rect x="2" y="12" width="116" height="14" rx="2" fill="currentColor" stroke="rgba(0,0,0,.35)"/><rect x="88" y="12" width="12" height="14" fill="var(--bar,#111)"/><path d="M50 26 L40 50 L52 50 L58 28 Z M70 26 L80 50 L68 50 L62 28 Z" fill="currentColor" stroke="rgba(0,0,0,.35)"/><rect x="48" y="8" width="24" height="22" rx="3" fill="currentColor" stroke="rgba(0,0,0,.45)"/></svg></div>
+      <b>Purple · Brown · Black</b>
+      <em>Not needed</em>
+    </div>
   </div>
   <p class="sub">No upper belt needed to have authority.</p>
 </div></section>
