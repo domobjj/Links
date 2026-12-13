@@ -538,6 +538,23 @@ section{padding-block:56px}
 @media (max-width:820px){.swag-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.swag-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.swag>.label,.swag h3{text-align:center;display:block}}
+
+/* dec 13: mobile pass */
+html,body{overflow-x:clip}
+.chapters .chap b > span[data-stat]{font-size:inherit;color:inherit}
+.snd{min-height:36px;padding:.5em 1em;font-size:.8rem}
+@media (max-width:640px){
+  /* every color change starts a new line */
+  .hero h1 br{display:none}
+  .hero h1 .c-cyan,.hero h1 .hl,.hero-sub .c-orange,
+  .step h2 .hl,.myth h2 .hl,.get h2 .hl,.earned h3 .money-hl{display:block;width:fit-content;margin-inline:auto;white-space:nowrap}
+  .swag-grid{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .hero h1{font-size:9vw;line-height:1.15}
+  .step h2,.myth h2,.get h2{font-size:6.4vw}
+  .earned h3{font-size:6.6vw}
+}
 </style>
 
 <div class="topbar"><div class="wrap">
