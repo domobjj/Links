@@ -632,6 +632,18 @@ html,body{overflow-x:clip}
 /* tap-to-play fallback when a phone blocks autoplay */
 .blocked{position:relative}
 .blocked::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(11,15,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='white'/%3E%3C/svg%3E") center/34px no-repeat;border:2px solid rgba(255,255,255,.6);pointer-events:none}
+
+/* client wins wall */
+.wins-sec{text-align:center}
+.wins-sec h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800}
+.wins-sec .sub{color:var(--muted);font-size:1.1rem;margin:12px auto 0;max-width:56ch}
+.wins{columns:4 220px;column-gap:12px;margin-top:32px;text-align:left}
+.wins img{display:block;width:100%;height:auto;margin:0 0 12px;break-inside:avoid;border-radius:14px;border:1px solid var(--line);background:#000;cursor:zoom-in}
+.wins img:hover{border-color:#3ddc84}
+.book{text-align:center}
+.book h2{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:800}
+.book .sub{color:var(--muted);font-size:1.1rem;margin:12px auto 0;max-width:56ch}
+@media (max-width:640px){.wins{columns:2;column-gap:8px}.wins img{margin-bottom:8px;border-radius:10px}}
 </style>
 
 <div class="topbar"><div class="wrap">
@@ -707,7 +719,7 @@ html,body{overflow-x:clip}
   <div class="num" aria-hidden="true">02</div>
   <h2>Find your lane and <span class="hl">know what to post</span></h2>
   
-  <div class="tf-total"><b>+100K</b><span>followers gained by these 6 clients</span></div>
+  <div class="tf-total"><b>+125K</b><span>followers gained by these 9 clients</span></div>
   <p class="disclaim">Results vary and depend on your effort. These are individual results, not a promise.</p>
   <div class="tf-rail" tabindex="0" aria-label="Client transformations, swipe sideways">
     <article class="tf">
@@ -763,6 +775,30 @@ html,body{overflow-x:clip}
         <figure class="tf-a"><img src="/book-a-call/img/josh-after.jpg?v=3" alt="@josh_doesbjj after: 4,874 followers" loading="lazy"><figcaption>After · 4,874</figcaption></figure>
       </div>
       <div class="tf-bars" aria-hidden="true"><div class="bar b"><i style="width:10%"></i></div><div class="bar a"><i style="width:100%"></i></div></div>
+    </article>
+    <article class="tf">
+      <header><b>Josh Medvinsky</b><span class="who">Ex-wrestler · purple belt</span><span class="handle">@joshmedvinsky</span></header>
+      <div class="tf-nums"><span class="from">1,917</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">15.8K</span><span class="mult">8.2×</span></div>
+      <div class="tf-shots">
+        <figure class="tf-b"><img src="/book-a-call/img/medvinsky-before.jpg" alt="@joshmedvinsky before: 1,917 followers" loading="lazy"><figcaption>Before · 1,917</figcaption></figure>
+        <figure class="tf-a"><img src="/book-a-call/img/medvinsky.jpg" alt="@joshmedvinsky after: 15.8K followers" loading="lazy"><figcaption>After · 15.8K</figcaption></figure>
+      </div>
+    </article>
+    <article class="tf">
+      <header><b>Alexandre Conceição</b><span class="who">Brown belt competitor · Brazil</span><span class="handle">@_alexandrebjj</span></header>
+      <div class="tf-nums"><span class="from">2,917</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">8,689</span><span class="mult">3×</span></div>
+      <div class="tf-shots">
+        <figure class="tf-b"><img src="/book-a-call/img/alexandre-before.jpg" alt="@_alexandrebjj before: 2,917 followers" loading="lazy"><figcaption>Before · 2,917</figcaption></figure>
+        <figure class="tf-a"><img src="/book-a-call/img/alexandre.jpg" alt="@_alexandrebjj after: 8,689 followers" loading="lazy"><figcaption>After · 8,689</figcaption></figure>
+      </div>
+    </article>
+    <article class="tf">
+      <header><b>Artur Dulin</b><span class="who">Purple belt · U21 JJIF Europeans bronze</span><span class="handle">@dulin.bjj</span></header>
+      <div class="tf-nums"><span class="from">504</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">5,554</span><span class="mult">11×</span></div>
+      <div class="tf-shots">
+        <figure class="tf-b"><img src="/book-a-call/img/dulin-before.jpg" alt="@dulin.bjj before: 504 followers" loading="lazy"><figcaption>Before · 504</figcaption></figure>
+        <figure class="tf-a"><img src="/book-a-call/img/dulin.jpg" alt="@dulin.bjj after: 5,554 followers" loading="lazy"><figcaption>After · 5,554</figcaption></figure>
+      </div>
     </article>
   </div>
   <p class="rail-hint">Swipe →</p>
@@ -864,12 +900,9 @@ html,body{overflow-x:clip}
     <div class="mile">
       <span class="when">Now</span>
       <h3>10+ BJJ creators coached.</h3>
-      <p class="more-note">The 6 clients above, plus these:</p>
+      <p class="more-note">The 9 clients above, plus these:</p>
       <div class="more">
         <figure><img class="shot" src="/book-a-call/img/carson.jpg?v=3" alt="@carsahh with 19.6K followers" loading="lazy" decoding="async"><figcaption><b>19.6K</b> @carsahh</figcaption></figure>
-        <figure><img class="shot" src="/book-a-call/img/medvinsky.jpg?v=3" alt="@joshmedvinsky with 15.8K followers" loading="lazy" decoding="async"><figcaption><b>15.8K</b> @joshmedvinsky</figcaption></figure>
-        <figure><img class="shot" src="/book-a-call/img/alexandre.jpg?v=3" alt="@_alexandrebjj with 8,689 followers" loading="lazy" decoding="async"><figcaption><b>8.6K</b> @_alexandrebjj</figcaption></figure>
-        <figure><img class="shot" src="/book-a-call/img/dulin.jpg?v=3" alt="@dulin.bjj with 5,554 followers" loading="lazy" decoding="async"><figcaption><b>5.5K</b> @dulin.bjj</figcaption></figure>
         <figure><img class="shot" src="/book-a-call/img/craig.jpg?v=3" alt="@craig.bjj with 4,391 followers" loading="lazy" decoding="async"><figcaption><b>4.3K</b> @craig.bjj</figcaption></figure>
       </div>
     </div>
@@ -884,15 +917,44 @@ html,body{overflow-x:clip}
       </div>
     </div>
   </div>
-  <a class="big-cta" href="https://calendly.com/domobjj-cclo/call-with-domo-bjj" target="_blank" rel="noopener">Book your free strategy call <span aria-hidden="true">→</span></a>
 </div></section>
+
+<section class="wins-sec"><div class="wrap">
+  <span class="label">Straight from the community</span>
+  <h2>Client <span class="hl">wins</span></h2>
+  <p class="sub">Followers, first sales, brand deals, subscribers. Posted by clients.</p>
+  <div class="wins">
+    <img src="/book-a-call/img/win-14.jpg" alt="Alexandre: almost 2K new followers and 700K+ views in under a month, then picked as a Brazilian gi brand ambassador" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-7.jpg" alt="Rob: one month in, doubled his following, +3,146 net followers" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-12.jpg" alt="Rob: nearly $1K in one month on Gumroad, $895 from 530 sales" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-11.jpg" alt="Lennon: first 100 followers from a single post" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-17.jpg" alt="Josh: first $50 sale on his app TapTrack, a yearly membership" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-19.jpg" alt="Kieran: new brand affiliation, $222 of free gear" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-9.jpg" alt="Rob: +3,964 followers in 30 days with trial reels" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-13.jpg" alt="Lennon: first digital product sale on Gumroad" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-18.jpg" alt="Rob: one buyer spent £100 in a day, $1,117 total on Gumroad" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-10.jpg" alt="Rob: Stretching for BJJ product, 28 sales" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-8.jpg" alt="Rob: first paid collaboration, £169 PayPal balance" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-20.jpg" alt="Josh: 2 monthly subscribers to TapTrack on the same day" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-15.jpg" alt="TapTrack admin dashboard: 84 users, 2 pro users" loading="lazy" decoding="async">
+    <img src="/book-a-call/img/win-16.jpg" alt="Stripe: $56.98 gross volume, up 715%" loading="lazy" decoding="async">
+  </div>
+</div></section>
+
+<section class="book"><div class="wrap">
+  <h2>Your win is <span class="hl">next</span></h2>
+  <p class="sub">Book a free call. We'll break down your page and map your growth plan.</p>
+  <a class="big-cta" href="https://calendly.com/domobjj-cclo/call-with-domo-bjj" target="_blank" rel="noopener">Book your free strategy call <span aria-hidden="true">→</span></a>
+  <p class="cta-note">Free 45-min call · only 5 new clients a month</p>
+</div></section>
+
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Enlarged screenshot"><button type="button" id="lb-close">Close</button><img id="lb-img" alt=""></div>
 <script>
 (() => {
   const lb = document.getElementById('lightbox'), img = document.getElementById('lb-img');
   const close = () => { lb.hidden = true; img.src = ''; };
-  document.querySelectorAll('.earn-shots img').forEach(el => {
+  document.querySelectorAll('.earn-shots img, .wins img').forEach(el => {
     el.tabIndex = 0;
     const open = () => { img.src = el.src; img.alt = el.alt; lb.hidden = false; document.getElementById('lb-close').focus(); };
     el.addEventListener('click', open);
