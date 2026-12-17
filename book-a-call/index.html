@@ -475,6 +475,21 @@ section{padding-block:56px}
 .marquee::-webkit-scrollbar{display:none}
 .marquee.dragging{cursor:grabbing;user-select:none}
 .marquee img{-webkit-user-drag:none}
+/* hero stats: two account cards + platform totals */
+.hstats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;max-width:520px}
+.hs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px;align-content:start}
+.hs b{font-size:2rem;font-weight:800;line-height:1}
+.hs span{font-weight:600;font-size:.95rem}
+.hs em{font-style:normal;color:var(--muted);font-size:.82rem}
+.hs.gone em{color:var(--coral);font-weight:700}
+.hs.all{grid-column:1/-1}
+.hs-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hs-top b{color:var(--hl)}
+.plat{list-style:none;margin:8px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.plat li{display:grid;gap:4px}
+.plat span{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.plat b{font-size:1.2rem}
+@media (max-width:640px){.hstats{margin-inline:auto;text-align:center}.hs-top{justify-content:center}.plat{grid-template-columns:1fr 1fr;row-gap:12px}}
 .snd{position:absolute;left:8px;bottom:14px;background:rgba(11,15,20,.85);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.35em .8em;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer}
 
 /* mobile v5: even line breaks, centered text */
@@ -656,10 +671,18 @@ html,body{overflow-x:clip}
     <img class="cutout" src="/book-a-call/img/blue-belt-solo.jpg?v=3" alt="Domo in his gi with his new blue belt">
     <div>
       <p><strong>93K followers</strong> as a white belt. Got banned. Rebuilt to <strong>19.1K in 4 months</strong>.</p>
-      <div class="socials">
-        <div class="social"><span class="spfp"><img src="/book-a-call/img/pfp.jpg?v=3" alt=""><i class="ico ig">IG</i></span><div><b data-stat="instagram">19.1K</b><span>@domo.bjj2</span></div></div>
-        <div class="social"><span class="spfp"><img src="/book-a-call/img/pfp.jpg?v=3" alt=""><i class="ico ig">IG</i></span><div><b>93K</b><span>@domo.bjj (banned)</span></div></div>
-        <div class="social total"><div><b data-stat="total-floor">130K+</b><span>followers across YouTube, Facebook, TikTok &amp; IG</span><span class="split">YouTube <span data-stat="youtube">62.8K</span> · Facebook <span data-stat="facebook">28.0K</span> · TikTok <span data-stat="tiktok">23.2K</span> · IG <span data-stat="instagram">19.1K</span></span></div></div>
+      <div class="hstats">
+        <div class="hs"><b data-stat="instagram">19.1K</b><span>@domo.bjj2</span><em>Current account</em></div>
+        <div class="hs gone"><b>93K</b><span>@domo.bjj</span><em>Banned Aug 2026</em></div>
+        <div class="hs all">
+          <div class="hs-top"><b data-stat="total-floor">130K+</b><span>followers across all platforms</span></div>
+          <ul class="plat">
+            <li><span>YouTube</span><b data-stat="youtube">62.8K</b></li>
+            <li><span>Facebook</span><b data-stat="facebook">28.0K</b></li>
+            <li><span>TikTok</span><b data-stat="tiktok">23.2K</b></li>
+            <li><span>Instagram</span><b data-stat="instagram">19.1K</b></li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
