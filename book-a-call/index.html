@@ -205,7 +205,7 @@ video.vid{display:block;width:100%;object-fit:cover;background:#000;border:0;pad
 .earn-group{display:grid;gap:12px;min-width:0}
 .earn-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .earn-tiles .earn-stat{background:rgba(11,15,20,.55);border:1px solid var(--line);border-radius:14px;padding:16px}
-.earn-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.earn-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
 .earn-shots{align-items:start}
 .earn-shots figure{margin:0;display:grid;gap:6px;min-width:0;align-content:start}
 .earn-shots img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top left;border-radius:12px;border:1px solid var(--line);background:#000}
@@ -240,13 +240,6 @@ video.vid{display:block;width:100%;object-fit:cover;background:#000;border:0;pad
 .tf-shots figcaption{position:absolute;left:8px;top:8px;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:.25em .6em;border-radius:6px;background:rgba(11,15,20,.85);color:var(--muted)}
 .tf-a figcaption{background:#3ddc84;color:#06210f}
 .tf-arrow{color:#3ddc84;font-weight:800;font-size:1.2rem}
-.tf-bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
-.bar i{display:block;height:10px;border-radius:999px;min-width:6px}
-.bar.b i{background:#3a4452}
-.bar.a i{background:linear-gradient(90deg,#2fbf6f,#8ff5b9)}
-.bar span{font-variant-numeric:tabular-nums;font-weight:700;font-size:.9rem;min-width:4.2em;text-align:right}
-.bar.b span{color:var(--muted)}
 .gain{color:var(--muted);font-size:.95rem}
 .gain b{color:var(--fg);font-size:1.15rem}
 /* mobile polish */
@@ -291,8 +284,6 @@ video.vid{display:block;width:100%;object-fit:cover;background:#000;border:0;pad
 .tf-a img{border:1px solid rgba(61,220,132,.55);box-shadow:none}
 .tf-shots figcaption{left:6px;top:auto;bottom:6px;letter-spacing:.06em;font-size:.66rem}
 .tf-a figcaption{background:rgba(11,15,20,.85);color:#3ddc84}
-.bar{grid-template-columns:1fr}
-.bar.a i{background:#3ddc84;opacity:.8}
 .tf-note{margin-top:6px;font-size:.8rem;color:var(--muted)}
 .rail-hint{margin-top:10px;color:var(--muted);font-size:.85rem}
 
@@ -467,7 +458,6 @@ section{padding-block:56px}
   .myth h2{font-size:1.55rem}
   .myth-quote{font-size:.9rem}
   .times .label{letter-spacing:.06em;font-size:.7rem}
-  .tf-bars{display:none}
   .tf-note{margin-top:2px}
   .earn-split{gap:14px}
   .earn-group{gap:8px}
@@ -480,6 +470,11 @@ section{padding-block:56px}
 
 .vwrap{position:relative}
 .vwrap video{cursor:pointer}
+/* auto-scrolling rails (client results + testimonials) */
+.marquee{scroll-snap-type:none !important;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.marquee::-webkit-scrollbar{display:none}
+.marquee.dragging{cursor:grabbing;user-select:none}
+.marquee img{-webkit-user-drag:none}
 .snd{position:absolute;left:8px;bottom:14px;background:rgba(11,15,20,.85);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.35em .8em;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer}
 
 /* mobile v5: even line breaks, centered text */
@@ -673,30 +668,6 @@ html,body{overflow-x:clip}
   <div class="proof-badge"><small>all before my blue belt</small><b>▶ 100K+ followers</b></div>
 </div></header>
 
-<section class="myth"><div class="wrap">
-  <h2>Built both channels <span class="hl">as a white belt</span></h2>
-  <div class="ladder">
-    <div class="rung is-me">
-      <svg class="belt-ico " viewBox="0 0 120 20" aria-hidden="true" style="color:#f4f4f2"><rect x="1" y="1" width="118" height="18" rx="3" fill="currentColor" stroke="rgba(0,0,0,.4)"/><rect x="86" y="1" width="18" height="18" fill="var(--bar,#111)"/></svg>
-      <b>White belt</b>
-      <div class="rung-stats"><div><strong>93K</strong><span>@domo.bjj</span></div><div><strong><span data-stat="instagram">19.1K</span></strong><span>@domo.bjj2</span></div></div>
-      <em>Both channels built here</em>
-    </div>
-    <span class="step-arrow" aria-hidden="true">→</span>
-    <div class="rung blue">
-      <svg class="belt-ico " viewBox="0 0 120 20" aria-hidden="true" style="color:#2f6fd6"><rect x="1" y="1" width="118" height="18" rx="3" fill="currentColor" stroke="rgba(0,0,0,.4)"/><rect x="86" y="1" width="18" height="18" fill="var(--bar,#111)"/></svg>
-      <b>Blue belt</b>
-      <em>Promoted after 3 years</em>
-    </div>
-    <span class="step-arrow" aria-hidden="true">→</span>
-    <div class="rung ghost">
-      <div class="belt-row"><svg class="belt-ico " viewBox="0 0 120 20" aria-hidden="true" style="color:#7b4fc9"><rect x="1" y="1" width="118" height="18" rx="3" fill="currentColor" stroke="rgba(0,0,0,.4)"/><rect x="86" y="1" width="18" height="18" fill="var(--bar,#111)"/></svg><svg class="belt-ico " viewBox="0 0 120 20" aria-hidden="true" style="color:#7a4a2a"><rect x="1" y="1" width="118" height="18" rx="3" fill="currentColor" stroke="rgba(0,0,0,.4)"/><rect x="86" y="1" width="18" height="18" fill="var(--bar,#111)"/></svg><svg class="belt-ico black" viewBox="0 0 120 20" aria-hidden="true" style="color:#1c1c1c"><rect x="1" y="1" width="118" height="18" rx="3" fill="currentColor" stroke="rgba(0,0,0,.4)"/><rect x="86" y="1" width="18" height="18" fill="var(--bar,#111)"/></svg></div>
-      <b>Purple · Brown · Black</b>
-      <em>Not needed</em>
-    </div>
-  </div>
-  <p class="sub">No upper belt needed to have authority.</p>
-</div></section>
 
 <section class="step panel"><div class="wrap"><div class="inner">
   <div class="num" aria-hidden="true">01</div>
@@ -721,63 +692,57 @@ html,body{overflow-x:clip}
   
   <div class="tf-total"><b>+125K</b><span>followers gained by these 9 clients</span></div>
   <p class="disclaim">Results vary and depend on your effort. These are individual results, not a promise.</p>
-  <div class="tf-rail" tabindex="0" aria-label="Client transformations, swipe sideways">
+  <div class="tf-rail" tabindex="0" aria-label="Client transformations, scrolls automatically, swipe or drag to browse">
     <article class="tf">
-      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-rob.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Rob Houghton</b></span><span class="who">BJJ coach · Scramble athlete</span><span class="handle">@robhoughton.bjj</span></header>
+      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-rob.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Rob Houghton</b></span><span class="handle">@robhoughton.bjj</span></header>
       <div class="tf-nums"><span class="from">3,819</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">17.4K</span><span class="mult">4.6×</span></div>
       <div class="tf-shots">
         <figure class="tf-b"><img src="/book-a-call/img/rob-before.jpg?v=3"  alt="@robhoughton.bjj before: 3,819 followers" loading="lazy"><figcaption>Before · 3,819</figcaption></figure>
         <figure class="tf-a"><img src="/book-a-call/img/rob-today.jpg?v=3" alt="@robhoughton.bjj today: 17.4K followers" loading="lazy"><figcaption>Today · 17.4K</figcaption></figure>
       </div>
-      <div class="tf-bars" aria-hidden="true"><div class="bar b"><i style="width:22%"></i></div><div class="bar a"><i style="width:100%"></i></div></div>
     </article>
     <article class="tf">
-      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-lucas.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Lucas James</b></span><span class="who">BJJ athlete &amp; creator · Fight Aesthetic athlete</span><span class="handle">@lucasjamesbjj</span></header>
+      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-lucas.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Lucas James</b></span><span class="handle">@lucasjamesbjj</span></header>
       <div class="tf-nums"><span class="from">121</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">34.3K</span><span class="mult">283×</span></div>
       <div class="tf-shots">
         <figure class="tf-b"><img src="/book-a-call/img/lucas-before.jpg?v=3" style="object-position:0 12%" alt="@lucasjamesbjj before: 121 followers" loading="lazy"><figcaption>Before · 121</figcaption></figure>
         <figure class="tf-a"><img src="/book-a-call/img/lucas-today.jpg?v=3" alt="@lucasjamesbjj today: 34.3K followers" loading="lazy"><figcaption>Today · 34.3K</figcaption></figure>
       </div>
-      <div class="tf-bars" aria-hidden="true"><div class="bar b"><i style="width:0%"></i></div><div class="bar a"><i style="width:100%"></i></div></div>
     </article>
     <article class="tf">
-      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-gabe.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Gabe Reed</b></span><span class="who">Purple belt &amp; strength coach</span><span class="handle">@gabereedjiujitsu</span></header>
+      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-gabe.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Gabe Reed</b></span><span class="handle">@gabereedjiujitsu</span></header>
       <div class="tf-nums"><span class="from">500</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">12.2K</span><span class="mult">24×</span></div>
       <div class="tf-shots">
         <figure class="tf-b"><img src="/book-a-call/img/gabe-before.jpg?v=3"  alt="@gabereedjiujitsu before: 500 followers" loading="lazy"><figcaption>Before · 500</figcaption></figure>
         <figure class="tf-a"><img src="/book-a-call/img/gabe-after.jpg?v=3" alt="@gabereedjiujitsu after: 12.2K followers" loading="lazy"><figcaption>After · 12.2K</figcaption></figure>
       </div>
-      <div class="tf-bars" aria-hidden="true"><div class="bar b"><i style="width:4%"></i></div><div class="bar a"><i style="width:100%"></i></div></div>
     </article>
     <article class="tf">
-      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-philip.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Philip Reitmeier</b></span><span class="who">Dr. BJJ · European competitor</span><span class="handle">@philip.bjj</span></header>
+      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-philip.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Philip Reitmeier</b></span><span class="handle">@philip.bjj</span></header>
       <div class="tf-nums"><span class="from">5,032</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">37.2K</span><span class="mult">7.4×</span></div>
       <div class="tf-shots">
         <figure class="tf-b"><img src="/book-a-call/img/philip-before.jpg?v=3"  alt="@philip.bjj before: 5,032 followers" loading="lazy"><figcaption>Before · 5,032</figcaption></figure>
         <figure class="tf-a"><img src="/book-a-call/img/philip-after.jpg?v=3" alt="@philip.bjj after: 37.2K followers" loading="lazy"><figcaption>After · 37.2K</figcaption></figure>
       </div>
-      <div class="tf-bars" aria-hidden="true"><div class="bar b"><i style="width:14%"></i></div><div class="bar a"><i style="width:100%"></i></div></div>
     </article>
     <article class="tf">
-      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-lennon.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Lennon Nicod</b></span><span class="who">Blue belt competitor &amp; creator</span><span class="handle">@lennonnicod.bjj</span></header>
+      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-lennon.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Lennon Nicod</b></span><span class="handle">@lennonnicod.bjj</span></header>
       <div class="tf-nums"><span class="from">631</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">6,566</span><span class="mult">10×</span></div>
       <div class="tf-shots">
         <figure class="tf-b"><img src="/book-a-call/img/lennon-before.jpg?v=3"  alt="@lennonnicod.bjj before: 631 followers" loading="lazy"><figcaption>Before · 631</figcaption></figure>
         <figure class="tf-a"><img src="/book-a-call/img/lennon-after.jpg?v=3" alt="@lennonnicod.bjj after: 6,566 followers" loading="lazy"><figcaption>After · 6,566</figcaption></figure>
       </div>
-      <div class="tf-bars" aria-hidden="true"><div class="bar b"><i style="width:10%"></i></div><div class="bar a"><i style="width:100%"></i></div></div>
     </article>
     <article class="tf">
-      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-josh.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Josh</b></span><span class="who">BJJ coach · 6+ years training</span><span class="handle">@josh_doesbjj</span></header>
+      <header><span class="tf-id"><img class="tf-av" src="/book-a-call/img/av-josh.jpg?v=4" alt="" width="40" height="40" loading="lazy" decoding="async"><b>Josh</b></span><span class="handle">@josh_doesbjj</span></header>
       <div class="tf-nums"><span class="from">486</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">4,874</span><span class="mult">10×</span></div>
       <div class="tf-shots">
         <figure class="tf-b"><img src="/book-a-call/img/josh-before.jpg?v=3"  alt="@josh_doesbjj before: 486 followers" loading="lazy"><figcaption>Before · 486</figcaption></figure>
         <figure class="tf-a"><img src="/book-a-call/img/josh-after.jpg?v=3" alt="@josh_doesbjj after: 4,874 followers" loading="lazy"><figcaption>After · 4,874</figcaption></figure>
       </div>
-      <div class="tf-bars" aria-hidden="true"><div class="bar b"><i style="width:10%"></i></div><div class="bar a"><i style="width:100%"></i></div></div>
     </article>
     <article class="tf">
-      <header><b>Josh Medvinsky</b><span class="who">Ex-wrestler · purple belt</span><span class="handle">@joshmedvinsky</span></header>
+      <header><b>Josh Medvinsky</b><span class="handle">@joshmedvinsky</span></header>
       <div class="tf-nums"><span class="from">1,917</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">15.8K</span><span class="mult">8.2×</span></div>
       <div class="tf-shots">
         <figure class="tf-b"><img src="/book-a-call/img/medvinsky-before.jpg" alt="@joshmedvinsky before: 1,917 followers" loading="lazy"><figcaption>Before · 1,917</figcaption></figure>
@@ -785,7 +750,7 @@ html,body{overflow-x:clip}
       </div>
     </article>
     <article class="tf">
-      <header><b>Alexandre Conceição</b><span class="who">Brown belt competitor · Brazil</span><span class="handle">@_alexandrebjj</span></header>
+      <header><b>Alexandre Conceição</b><span class="handle">@_alexandrebjj</span></header>
       <div class="tf-nums"><span class="from">2,917</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">8,689</span><span class="mult">3×</span></div>
       <div class="tf-shots">
         <figure class="tf-b"><img src="/book-a-call/img/alexandre-before.jpg" alt="@_alexandrebjj before: 2,917 followers" loading="lazy"><figcaption>Before · 2,917</figcaption></figure>
@@ -793,7 +758,7 @@ html,body{overflow-x:clip}
       </div>
     </article>
     <article class="tf">
-      <header><b>Artur Dulin</b><span class="who">Purple belt · U21 JJIF Europeans bronze</span><span class="handle">@dulin.bjj</span></header>
+      <header><b>Artur Dulin</b><span class="handle">@dulin.bjj</span></header>
       <div class="tf-nums"><span class="from">504</span><span class="tf-arrow" aria-hidden="true">→</span><span class="to">5,554</span><span class="mult">11×</span></div>
       <div class="tf-shots">
         <figure class="tf-b"><img src="/book-a-call/img/dulin-before.jpg" alt="@dulin.bjj before: 504 followers" loading="lazy"><figcaption>Before · 504</figcaption></figure>
@@ -801,7 +766,6 @@ html,body{overflow-x:clip}
       </div>
     </article>
   </div>
-  <p class="rail-hint">Swipe →</p>
   <p class="tf-note">"Today" = their page now.</p>
 </div></section>
 
@@ -844,6 +808,7 @@ html,body{overflow-x:clip}
       <figure><img src="/book-a-call/img/earn-youtube-revenue-2026.jpg?v=3" alt="YouTube Studio channel insights for DomoBJJ: $2.8K estimated revenue in 2026" loading="lazy" decoding="async"><figcaption>YouTube Studio</figcaption></figure>
       <figure><img src="/book-a-call/img/earn-facebook-earnings-2697.jpg?v=3" alt="Facebook approximate earnings: $2,697.28" loading="lazy" decoding="async"><figcaption>Facebook dashboard</figcaption></figure>
       <figure><img src="/book-a-call/img/earn-gumroad-sales-7157.jpg?v=3" alt="Gumroad analytics: $7,157.76 total from 2,624 sales" loading="lazy" decoding="async"><figcaption>Gumroad analytics</figcaption></figure>
+      <figure><img src="/book-a-call/img/earn-shopify-dilemma-cards.jpg?v=1" alt="Shopify analytics, Jan 2025 to Dec 16, 2026: $3,052 gross sales, 39 orders" loading="lazy" decoding="async"><figcaption>Shopify, Dilemma Cards</figcaption></figure>
       <figure><img src="/book-a-call/img/earn-paypal-gold-bjj-600.jpg?v=3" alt="PayPal: three $200 payments from Gold BJJ's company for videos plus view bonuses" loading="lazy" decoding="async"><figcaption>Gold BJJ sponsorship</figcaption></figure>
       <figure><img src="/book-a-call/img/earn-stripe-coaching-4208.jpg?v=3" alt="Stripe gross volume: $4,208.62 from coaching" loading="lazy" decoding="async"><figcaption>Online content coaching</figcaption></figure>
       <figure><img src="/book-a-call/img/earn-zelle-video-breakdowns.jpg?v=3" alt="Zelle: eight payments for BJJ match video reviews, $780 total" loading="lazy" decoding="async"><figcaption>Match breakdown service</figcaption></figure>
@@ -896,15 +861,6 @@ html,body{overflow-x:clip}
       <span class="when">December 2026</span>
       <h3>19.1K followers in 4 months.</h3>
       <figure class="growth" style="margin-top:20px"><img src="/book-a-call/img/domo-bjj2-growth.jpg?v=3" alt="Instagram dashboard for @domo.bjj2: 18,883 followers, plus 15,424 net followers in the last 90 days" loading="lazy" decoding="async"><figcaption>+15,424 followers in 90 days</figcaption></figure>
-    </div>
-    <div class="mile">
-      <span class="when">Now</span>
-      <h3>10+ BJJ creators coached.</h3>
-      <p class="more-note">The 9 clients above, plus these:</p>
-      <div class="more">
-        <figure><img class="shot" src="/book-a-call/img/carson.jpg?v=3" alt="@carsahh with 19.6K followers" loading="lazy" decoding="async"><figcaption><b>19.6K</b> @carsahh</figcaption></figure>
-        <figure><img class="shot" src="/book-a-call/img/craig.jpg?v=3" alt="@craig.bjj with 4,391 followers" loading="lazy" decoding="async"><figcaption><b>4.3K</b> @craig.bjj</figcaption></figure>
-      </div>
     </div>
     <div class="mile">
       <h3>In their words</h3>
@@ -964,24 +920,105 @@ html,body{overflow-x:clip}
 </script>
 <script>
 (() => {
+  // Client results + testimonials drift right-to-left on their own and loop.
+  // Touch, drag or wheel takes over; it resumes a moment after release. Holds while a testimonial plays with sound.
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.tf-rail, .quotes.vrail').forEach(rail => {
+    rail.classList.add('marquee');
+    if (reduce) return;
+    const items = [...rail.children];
+    items.forEach(el => {
+      const c = el.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      rail.appendChild(c);
+    });
+    const SPEED = 30; // px per second
+    let pos = 0, last = 0, holdUntil = 0, down = false, visible = true;
+    const loopW = () => rail.children[items.length].offsetLeft - rail.children[0].offsetLeft;
+    const hold = ms => { holdUntil = Math.max(holdUntil, performance.now() + ms); };
+    const wrap = () => {
+      const w = loopW(); if (w <= 0) return;
+      if (rail.scrollLeft >= w) rail.scrollLeft -= w;
+      else if (rail.scrollLeft < 1) rail.scrollLeft += w;
+      pos = rail.scrollLeft;
+    };
+    const tick = now => {
+      const dt = Math.min(64, now - (last || now)); last = now;
+      if (visible && !down && !rail._soundHold && now > holdUntil) {
+        const w = loopW();
+        pos += SPEED * dt / 1000;
+        if (w > 0 && pos >= w) pos -= w;
+        rail.scrollLeft = pos;
+      }
+      requestAnimationFrame(tick);
+    };
+    // Any scroll we did not cause (finger, trackpad, momentum) pauses the drift and keeps the loop endless both ways.
+    rail.addEventListener('scroll', () => {
+      if (Math.abs(rail.scrollLeft - pos) > 3) { hold(1500); wrap(); }
+    }, { passive: true });
+    rail.addEventListener('touchstart', () => { down = true; }, { passive: true });
+    const up = () => { if (down) { down = false; hold(1500); } };
+    rail.addEventListener('touchend', up, { passive: true });
+    rail.addEventListener('touchcancel', up, { passive: true });
+    rail.addEventListener('wheel', () => hold(1500), { passive: true });
+    // Mouse: click-and-drag to scroll.
+    let sx = 0, ss = 0, mdown = false;
+    rail.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      mdown = down = true; sx = e.clientX; ss = rail.scrollLeft; rail._dragged = false;
+    });
+    addEventListener('pointermove', e => {
+      if (!mdown) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 5) { rail._dragged = true; rail.classList.add('dragging'); }
+      if (rail._dragged) { rail.scrollLeft = ss - dx; wrap(); ss = rail.scrollLeft + dx; }
+    });
+    addEventListener('pointerup', () => {
+      if (!mdown) return;
+      mdown = false; rail.classList.remove('dragging'); up();
+      setTimeout(() => { rail._dragged = false; }, 0);
+    });
+    rail.addEventListener('dragstart', e => e.preventDefault());
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(rail);
+    requestAnimationFrame(tick);
+  });
+})();
+</script>
+<script>
+(() => {
   // Instagram's in-app browser won't play native-controls video inline; use muted autoplay + tap for sound.
   const vids = [...document.querySelectorAll('video.vid')];
+  const soundOff = o => {
+    o.muted = true;
+    const b = o.parentNode.querySelector('.snd'); if (b) b.textContent = 'Tap for sound';
+    const r = o.closest('.marquee'); if (r) r._soundHold = false;
+  };
   vids.forEach(v => {
     const wrap = document.createElement('div'); wrap.className = 'vwrap';
     v.parentNode.insertBefore(wrap, v); wrap.appendChild(v);
     const b = document.createElement('button'); b.type = 'button'; b.className = 'snd'; b.textContent = 'Tap for sound';
     wrap.appendChild(b);
-    const toggle = () => {
-      const turnOn = v.muted;
-      vids.forEach(o => { o.muted = true; o.parentNode.querySelector('.snd').textContent = 'Tap for sound'; });
-      if (turnOn) { v.muted = false; v.currentTime = 0; b.textContent = 'Sound on'; }
-      v.play().catch(() => {});
+    const toggle = e => {
+      e.stopPropagation();
+      const rail = v.closest('.marquee');
+      if (rail && rail._dragged) return;
+      const turnOn = v.muted || v.paused;
+      vids.forEach(o => { if (o !== v) soundOff(o); });
+      if (!turnOn) { soundOff(v); return; }
+      v.muted = false; v.volume = 1;
+      // play() first, synchronously in the tap: iOS / Instagram only allow sound from inside the gesture.
+      const p = v.play();
+      try { if (v.readyState > 0) v.currentTime = 0; } catch (_) {}
+      b.textContent = 'Sound on · tap to mute';
+      if (rail) rail._soundHold = true;
+      if (p) p.catch(() => { soundOff(v); v.play().catch(() => {}); });
     };
     b.addEventListener('click', toggle); v.addEventListener('click', toggle);
   });
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else { if (e.target.classList.contains('vid') && !e.target.muted) soundOff(e.target); e.target.pause(); }
     }), { threshold: 0.5 });
     document.querySelectorAll('video').forEach(v => io.observe(v));
     const near = new IntersectionObserver(es => es.forEach(e => {
