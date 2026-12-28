@@ -164,7 +164,7 @@ footer .wrap{display:grid;gap:10px}
     <p class="muted small center" style="margin-top:18px">Individual results. They aren't typical or promised, and they took different amounts of time. Yours depend on your effort. *Current count, including growth after they left the program.</p>
   </div></section>
 
-  <section><div class="wrap">
+  <section id="proof"><div class="wrap">
     <h2>Hear It From Them</h2>
     <div class="vids" data-vids></div>
   </div></section>
@@ -174,7 +174,7 @@ footer .wrap{display:grid;gap:10px}
     <div class="copy">
       <h2>You Don't Need a Black Belt. You Need People to Care.</h2>
       <p>I'm Domo. I grew to 93,000 followers as a white belt. Then Instagram banned me and I lost all of it overnight.</p>
-      <p>Three days later I started again from zero. Four months after that, I was back over 20,000.</p>
+      <p>Three days later I started again from zero. Four months after that, I was back over 24,000.</p>
       <p>Sponsors, students and customers don't check your belt. They check whether anyone is watching.</p>
     </div>
   </div></section>
@@ -278,12 +278,13 @@ footer .wrap{display:grid;gap:10px}
   <p>© 2026 The Domo BJJ Method · Atlas Coaching LLC</p>
   <p>NOT INSTAGRAM OR FACEBOOK: This site is not part of or endorsed by Instagram, Facebook or Meta.</p>
   <p>DISCLAIMER: The results shown are my own and my clients'. Yours will vary with your starting point, effort and consistency. The only results guarantee is the one written on this page.</p>
+  <p id="privacy">PRIVACY: I use what you put in the application to review it and to contact you about coaching. Calendly handles the booking, and Supabase and Google store the application and emails. I don't sell your information. To see or delete it, email domobjj@gmail.com. Reply STOP to any text to opt out.</p>
 </div></footer>
 
 <script>
 // ---------- fill these in at launch ----------
 const CONFIG = {
-  vsl: '',        // e.g. 'vsl.mp4'
+  vsl: '/apply/vsl-v5/v.m3u8', // 6-second pieces, made with ffmpeg -f hls (one big file is refused by the upload and starts slowly on phones)
   welcome: '',    // e.g. 'welcome.mp4'
   supabaseUrl: 'https://iwmzwgtgvrbfyfbekler.supabase.co', supabaseKey: 'sb_publishable_ThrYdHVE8BRvHxLw3WUfeA_loTnkPi0', // public by design: can only add applications
   calendly: 'https://calendly.com/domobjj-cclo/call-with-domo-bjj'
@@ -415,7 +416,8 @@ addEventListener('message', e => { if (e.origin === 'https://calendly.com' && e.
 
 function show() {
   let id = location.hash.slice(1) || 'start';
-  if (id === 'terms') id = 'start';
+  const spot = ['terms', 'proof', 'privacy'].includes(id) && id; // links straight to a part of the landing page
+  if (spot) id = 'start';
   if (id === 'book' && LIVE && answers.consent !== 'Yes') { location.hash = 'apply'; return; }
   if (!$(`[data-view="${CSS.escape(id)}"]`)) id = 'start';
   document.querySelectorAll('[data-view]').forEach(v => {
@@ -424,19 +426,28 @@ function show() {
   });
   if (id === 'apply') return drawQuestion();
   if (id === 'book') drawCalendar();
-  if (location.hash === '#terms') return $('#terms').scrollIntoView();
+  if (spot) return $('#' + spot).scrollIntoView();
   scrollTo(0, 0);
   if (location.hash) $(`[data-view="${id}"] [tabindex="-1"]`)?.focus({ preventScroll: true });
 }
 
 function video(box, src, name, todo) {
-  const poster = '/apply/img/blue-belt-hero.jpg';
-  const media = src ? el('video', { src, playsInline: true, preload: 'metadata', poster }) : el('img', { src: poster, alt: '' });
-  const btn = el('button', { type: 'button', className: 'play' }, el('i'), el('span', { textContent: 'Tap to play' }));
+  const poster = box.id === 'vsl' ? '/apply/img/vsl-poster.jpg' : '/apply/img/blue-belt-hero.jpg';
+  const pieces = src.endsWith('.m3u8');
+  const media = src ? el('video', { playsInline: true, preload: 'metadata', poster, ...(pieces ? {} : { src }) }) : el('img', { src: poster, alt: '' });
+  const btn = el('button', { type: 'button', className: 'play' }, el('i'), el('span', { textContent: box.id === 'vsl' ? 'Tap to play with sound' : 'Tap to play' }));
   btn.setAttribute('aria-label', 'Play ' + name);
   if (!src && LIVE) { if (box.id === 'welcome') { box.hidden = true; return; } box.classList.add('photo'); box.append(media); return; } // no dead play button before the video exists
   box.append(media, btn);
   if (!src) { box.append(el('p', { className: 'todo', textContent: todo })); return; }
+  if (pieces) {
+    if (!window.MediaSource) media.src = src; // iPhone plays the pieces by itself
+    else document.head.append(el('script', { src: '/apply/hls.light.min.js', onerror: () => { media.src = src; }, onload: () => {
+      const hls = new Hls({ maxBufferLength: 20 });
+      hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) d.type === 'mediaError' ? hls.recoverMediaError() : setTimeout(() => hls.startLoad(), 1500); });
+      hls.loadSource(src); hls.attachMedia(media);
+    } }));
+  }
   btn.onclick = () => media.paused ? media.play() : media.pause();
   const sync = () => { btn.classList.toggle('on', !media.paused); btn.setAttribute('aria-label', (media.paused ? 'Play ' : 'Pause ') + name); };
   media.onplay = media.onpause = sync;
@@ -444,13 +455,14 @@ function video(box, src, name, todo) {
 video($('#vsl'), CONFIG.vsl, 'the video', 'Placeholder. Your VSL plays here.');
 video($('#welcome'), CONFIG.welcome, 'the welcome video', "Placeholder. Your 60-second \"you're booked\" video goes here.");
 
-[['philip-before', 'philip-after', '@philip.bjj', '5,032', '37.2K'], ['gabe-before', 'gabe-after', '@gabereedjiujitsu', '500', '12.2K'],
- ['medvinsky-before', 'medvinsky', '@joshmedvinsky', '1,917', '15.8K'], ['lucas-before', 'lucas-today', '@lucasjamesbjj', '121', '34.3K*'],
- ['rob-before', 'rob-today', '@robhoughton.bjj', '3,819', '17.4K*'], ['alexandre-before', 'alexandre', '@_alexandrebjj', '2,917', '8,689'],
+[['gabe-before', 'gabe-after', '@gabereedjiujitsu', '500', '12.2K'], ['medvinsky-before', 'medvinsky', '@joshmedvinsky', '1,917', '15.8K'],
+ ['rob-before', 'rob-today', '@robhoughton.bjj', '3,819', '17.4K*'], ['philip-before', 'philip-after', '@philip.bjj', '5,032', '37.2K'],
+ ['kevin-before', 'kevin-after', '@kevins_jiujitsu', '14.5K', '41.6K*'], ['kieran-before', 'kieran-after', '@kieranvl', '1,492', '21.6K*'],
+ ['lucas-before', 'lucas-today', '@lucasjamesbjj', '121', '34.3K*'], ['alexandre-before', 'alexandre', '@_alexandrebjj', '2,917', '8,689'],
  ['lennon-before', 'lennon-after', '@lennonnicod.bjj', '631', '6,566'], ['dulin-before', 'dulin', '@dulin.bjj', '504', '5,554'],
  ['josh-before', 'josh-after', '@josh_doesbjj', '486', '4,874']
 ].forEach(([before, after, handle, from, to]) => {
-  const pic = (f, label) => el('span', {}, el('img', { src: `/book-a-call/img/${f}.jpg`, alt: `${handle} profile, ${label.toLowerCase()}`, loading: 'lazy' }), el('em', { textContent: label }));
+  const pic = (f, label) => el('span', {}, el('img', { src: `${/^ki?ev?/.test(f) ? '/apply' : '/book-a-call'}/img/${f}.jpg`, alt: `${handle} profile, ${label.toLowerCase()}`, loading: 'lazy' }), el('em', { textContent: label }));
   const card = el('div', { className: 'ba' }, el('div', { className: 'pics' }, pic(before, 'Before'), pic(after, 'After')),
     el('p', { className: 'nums' }, from + ' → ', el('b', { textContent: to })), el('p', { className: 'muted small', textContent: handle }));
   if (before === 'lucas-before') card.querySelector('img').style.objectPosition = '50% 32%'; // his screenshot has black bars
