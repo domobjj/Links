@@ -406,7 +406,7 @@ function drawCalendar() {
     return;
   }
   const open = () => { cal.replaceChildren(); Calendly.initInlineWidget({ url: CONFIG.calendly + '?hide_gdpr_banner=1', parentElement: cal, prefill: {
-    name: `${answers.first_name} ${answers.last_name}`, email: answers.email,
+    name: `${answers.first_name} ${answers.last_name}`, firstName: answers.first_name, lastName: answers.last_name, email: answers.email, // his form asks for first and last name separately
     customAnswers: { a1: answers.phone, a2: '@' + answers.instagram, a3: answers.goal } } }); };
   if (window.Calendly) return open();
   document.head.append(el('script', { src: 'https://assets.calendly.com/assets/external/widget.js', onload: open,
