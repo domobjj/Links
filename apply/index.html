@@ -405,12 +405,12 @@ function drawCalendar() {
       el('a', { className: 'btn sm', href: '#booked', textContent: 'Preview: pretend I booked' }));
     return;
   }
-  const open = () => { cal.replaceChildren(); Calendly.initInlineWidget({ url: CONFIG.calendly + '?hide_gdpr_banner=1', parentElement: cal, prefill: {
-    name: `${answers.first_name} ${answers.last_name}`, firstName: answers.first_name, lastName: answers.last_name, email: answers.email, // his form asks for first and last name separately
-    customAnswers: { a1: answers.phone, a2: '@' + answers.instagram, a3: answers.goal } } }); };
+  // details go in the address: Calendly's own prefill option leaves the first and last name blank
+  const url = CONFIG.calendly + '?' + new URLSearchParams({ hide_gdpr_banner: 1, name: `${answers.first_name} ${answers.last_name}`, email: answers.email, a1: answers.phone, a2: '@' + answers.instagram, a3: answers.goal });
+  const open = () => { cal.replaceChildren(); Calendly.initInlineWidget({ url, parentElement: cal }); };
   if (window.Calendly) return open();
   document.head.append(el('script', { src: 'https://assets.calendly.com/assets/external/widget.js', onload: open,
-    onerror: () => cal.replaceChildren(el('a', { className: 'btn sm', href: CONFIG.calendly, textContent: 'Pick your time on Calendly' })) }));
+    onerror: () => cal.replaceChildren(el('a', { className: 'btn sm', href: url, textContent: 'Pick your time on Calendly' })) }));
 }
 addEventListener('message', e => { if (e.origin === 'https://calendly.com' && e.data?.event === 'calendly.event_scheduled') location.hash = 'booked'; });
 
