@@ -383,21 +383,44 @@ async function next() {
   await save(); location.hash = 'book';
 }
 
-// A failed save must not cost the lead: they still reach Calendly, which gets their name, email, phone, handle and goal.
+/** Where they came from, in words he can read: a tagged link, or the site they were on. */
+function cameFrom() {
+  const p = new URLSearchParams(location.search), tag = k => (p.get(k) || '').trim(), src = tag('utm_source'), what = tag('utm_campaign') || tag('utm_content');
+  if (src === 'dm') return 'Instagram DM: ' + tag('utm_campaign').replace(/-\d+$/, '').toUpperCase();
+  if (src || what) return [src, what].filter(Boolean).join(': ');
+  let h = ''; try { h = new URL(document.referrer).hostname.replace(/^(www|l|m|lm)\./, ''); } catch {}
+  return { 'instagram.com': 'Instagram', 'facebook.com': 'Facebook', 'youtube.com': 'YouTube', 'linktr.ee': 'Linktree', 'tiktok.com': 'TikTok', 'domobjj.com': 'domobjj.com' }[h] || h || 'No link tag';
+}
+const SOURCE = cameFrom().slice(0, 200), WAITING = 'application-not-saved';
+const keepLocal = v => { try { v ? localStorage.setItem(WAITING, JSON.stringify(v)) : localStorage.removeItem(WAITING); } catch {} };
+async function post(row) {
+  const r = await fetch(CONFIG.supabaseUrl + '/rest/v1/coaching_applications', {
+    method: 'POST', keepalive: true, signal: AbortSignal.timeout(6000),
+    headers: { apikey: CONFIG.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row)
+  });
+  if (!r.ok) throw Object.assign(new Error(r.status), { status: r.status });
+}
+/** The answers were refused, not lost on the way: save who they are, so he can still reach them. The new-lead alert goes out as usual. */
+const basics = (row, status) => ({ ...Object.fromEntries(['first_name', 'last_name', 'phone', 'email'].map(k => [k, String(row[k] || '').slice(0, 120)])),
+  instagram: String(row.instagram || '').slice(0, 30), why_now: `Their answers didn't save (error ${status}). Ask on the call.`, source: row.source });
+const refused = e => e.status >= 400 && e.status < 500 && ![408, 429].includes(e.status);
+
+// A failed save must not cost the lead: they still reach Calendly, and the save goes on trying behind it, also on their next visit.
 async function save() {
   if (!LIVE || $('#website').value) return;
+  const row = { ...answers, source: SOURCE };
   for (let tries = 0; tries < 2; tries++) {
-    try {
-      const r = await fetch(CONFIG.supabaseUrl + '/rest/v1/coaching_applications', {
-        method: 'POST', keepalive: true, signal: AbortSignal.timeout(6000),
-        headers: { apikey: CONFIG.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-        body: JSON.stringify({ ...answers, source: (new URLSearchParams(location.search).get('utm_content') || '').slice(0, 200) || null })
-      });
-      if (r.ok) return;
-      throw new Error(r.status);
-    } catch (e) { console.error('Application not saved', e); }
+    try { return await post(row); } catch (e) {
+      console.error('Application not saved', e);
+      if (refused(e)) { try { return await post(basics(row, e.status)); } catch {} break; }
+    }
   }
+  keepLocal(row); retry(row, 10);
 }
+function retry(row, left) {
+  if (left) setTimeout(() => post(row).then(() => keepLocal(null), e => refused(e) ? post(basics(row, e.status)).then(() => keepLocal(null), () => {}) : retry(row, left - 1)), 15000);
+}
+if (LIVE) try { const old = JSON.parse(localStorage.getItem(WAITING)); if (old) post(old).then(() => keepLocal(null), () => {}); } catch {}
 
 function drawCalendar() {
   const cal = $('#cal');
