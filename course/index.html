@@ -14,8 +14,8 @@
 <meta property="og:image" content="https://domobjj.com/course/img/share.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800;900&family=Permanent+Marker&display=swap">
 <style>
-/* Layout: the format shared by best-selling low-ticket course pages: promise + boxed product + price button, proof the teacher did it, "is this you", four numbered stages with real lesson screens, student results, price card, full curriculum, questions.
-   Look: navy and solid cyan from the module covers, upright type, no gradient buttons, so it never reads as the black links page or the Gumroad page. */
+/* Layout: the Dilemma Cards store's order (notice bar, one giant word, moving strip, product and price straight away, one free lesson, reviews, three steps, a card per module, questions).
+   Look stays its own: navy and solid cyan, sentence case, no pink-to-blue gradients, no white page. */
 :root{
   --bg:#050d22; --panel:#0a1836; --line:#1d3263; --fg:#fff; --soft:#c4d1ea; --muted:#92a4c8; --cyan:#35e0ff; --pink:#ff5cc0; --ink:#03101f;
   --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif; --hand:"Permanent Marker","Marker Felt",cursive;
@@ -79,23 +79,7 @@ section{padding-block:clamp(54px,8vw,92px)}
 .months{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(4px,1vw,10px);margin-top:8px;font-size:.78rem;color:var(--muted);text-align:center}
 .scribble{position:absolute;left:4%;top:44px;font:400 1.25rem/1.25 var(--hand);color:var(--pink);transform:rotate(-4deg)}
 
-.you{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:28px}
-.you li{padding-block:20px;border-top:1px solid var(--line)}
-.you b{display:block;font-size:1.15rem;line-height:1.35}
-.you span{color:var(--soft)}
 
-.stage{display:grid;grid-template-columns:1fr 1.15fr;gap:26px 60px;align-items:center;margin-top:clamp(44px,7vw,76px)}
-.stage>*{min-width:0}
-.stage:nth-of-type(even) .screen{order:-1}
-.stage:nth-of-type(even){grid-template-columns:1.15fr 1fr}
-.stage .n{font-weight:900;font-size:1.05rem;color:var(--cyan)}
-.stage h3{font-size:clamp(1.55rem,3vw,2.05rem);margin-top:4px}
-.dots{display:grid;gap:10px;margin-top:16px;color:var(--soft)}
-.dots li{position:relative;padding-left:24px}
-.dots li::before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--cyan)}
-.screen{border:1px solid #2b4785;border-radius:12px;overflow:hidden;background:#0d1b3b;box-shadow:0 22px 50px rgba(0,0,0,.45)}
-.screen img{width:100%}
-.screen figcaption{padding:10px 14px;font-size:.88rem;color:var(--muted)}
 
 .rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:10px;overflow:hidden}
@@ -104,12 +88,6 @@ section{padding-block:clamp(54px,8vw,92px)}
 .nums b{color:var(--cyan);font-weight:800}
 .note{margin-top:22px;max-width:72ch}
 
-.offer{display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;align-items:center}
-.offer>*{min-width:0}
-.vids{display:grid;gap:26px}
-.vids figure{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center}
-.vids figure>*{min-width:0}
-.vids video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:10px}
 blockquote{font-size:1.2rem;font-weight:700;line-height:1.35;margin-bottom:8px}
 .card{background:#fff;color:#0a1836;border-radius:20px;padding:clamp(26px,5vw,42px)}
 .card .price{font-weight:900;font-size:4.6rem;line-height:1;letter-spacing:-.04em;margin-top:8px}
@@ -122,14 +100,6 @@ blockquote{font-size:1.2rem;font-weight:700;line-height:1.35;margin-bottom:8px}
 .card .small{margin-top:14px;color:#48577a}
 .card a:focus-visible{outline-color:#0077a3}
 
-.mods{columns:2;column-gap:60px;margin-top:26px}
-.mods li{break-inside:avoid;display:grid;grid-template-columns:2.1rem 1fr auto;gap:0 8px;padding-block:14px;border-top:1px solid var(--line)}
-.mods b{font-weight:700}
-.mods i{font-style:normal;font-weight:800;color:var(--cyan)}
-.mods time{color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
-.mods p{grid-column:2/4;color:var(--soft);font-size:1rem;line-height:1.42}
-.how{margin-top:34px;padding:24px 26px;border:1px solid var(--line);border-radius:14px}
-.how p{color:var(--soft);margin-top:8px;max-width:72ch}
 
 .faq{max-width:760px}
 .faq h2{margin-bottom:18px}
@@ -145,14 +115,81 @@ blockquote{font-size:1.2rem;font-weight:700;line-height:1.35;margin-bottom:8px}
 footer{padding-block:28px 40px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
 footer .wrap{display:grid;gap:8px}
 
+.notice{background:var(--cyan);color:var(--ink);text-align:center;font-weight:700;font-size:.92rem;padding:8px 16px}
+.hero h1{font-size:clamp(1.9rem,3.7vw,2.7rem);line-height:1.08}
+.hero h1 b{display:block;font-weight:900;font-size:clamp(5.2rem,11.5vw,8.4rem);line-height:.92;letter-spacing:-.05em;color:var(--cyan);margin-left:-.04em}
+.pile{position:relative;aspect-ratio:1/.92;max-width:500px;width:100%;margin:0 auto}
+.pile>img{position:absolute;width:62%;border-radius:10px;border:1px solid #3a62b5;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.pile>img:nth-child(1){left:0;top:3%;transform:rotate(-9deg)}
+.pile>img:nth-child(2){right:0;top:1%;transform:rotate(8deg)}
+.pile>img:nth-child(3){left:-1%;bottom:12%;transform:rotate(6deg)}
+.pile>img:nth-child(4){right:-1%;bottom:10%;transform:rotate(-7deg)}
+.pile .box{position:absolute;inset:0;padding:0}
+.pile .box>div{width:212px;height:290px}
+.pile .front{padding:20px 17px}.pile .front b{font-size:1.95rem}.pile .front em{font-size:.9rem}.pile .front div{font-size:.84rem}.pile .front img{width:44px;height:44px}
+.pile .side{width:42px;left:-42px}
+
+.strip{position:relative;overflow:hidden;border-block:1px solid var(--line);background:var(--panel)}
+.strip ul{display:flex;width:max-content;animation:slide 48s linear infinite}
+.strip li{padding:13px 22px;font-weight:700;white-space:nowrap}
+.strip li::before{content:"";display:inline-block;width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--cyan);margin-right:12px}
+.strip.off ul{animation-play-state:paused}
+.strip button{position:absolute;right:0;top:0;bottom:0;width:56px;border:0;background:var(--panel);color:#fff;font:800 1rem var(--body);cursor:pointer}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.product{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 44px;align-items:start;margin-top:30px}
+.product>*{min-width:0}
+.view{border:1px solid #2b4785;border-radius:16px;overflow:hidden;background:#07122c}
+.view img{width:100%;aspect-ratio:16/9;object-fit:contain}
+.view p{padding:11px 16px;font-size:.95rem;color:var(--soft)}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.picks button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none;cursor:pointer}
+.picks img{width:100%;aspect-ratio:16/10;object-fit:cover;opacity:.7}
+.picks [aria-pressed=true]{border-color:var(--cyan)}.picks [aria-pressed=true] img{opacity:1}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:20px;padding-top:20px;border-top:1px solid #d5dced;font-size:.92rem;line-height:1.35}
+.trust b{display:block}.trust span{color:#48577a}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+.two figure{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.two svg{display:block;width:100%;height:auto;background:#07122c}
+.two figcaption{padding:20px 22px 24px}
+.two p{color:var(--soft);margin-top:8px}
+.one{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:center;max-width:680px;margin:32px auto 0}
+.one>*{min-width:0}
+.one img{border-radius:10px;border:1px solid #2b4785}
+.one p{color:var(--soft);margin:6px 0 14px}
+
+.said{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.said figure{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center}
+.said figure>*{min-width:0}
+.said video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:9px}
+.said blockquote{font-size:1.02rem;font-weight:600}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.steps li{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.steps img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:left top}
+.steps div{padding:18px 20px 22px}
+.steps p{color:var(--soft);margin-top:6px}
+
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;margin-top:32px}
+.cards li{grid-column:span 3;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cards li:nth-child(n+9){grid-column:span 4}
+.cards img{width:100%}
+.cards div{padding:14px 16px 18px}
+.cards b{display:block;font-weight:800;font-size:1.08rem;line-height:1.25}
+.cards time{display:block;font-weight:700;color:var(--cyan);font-size:.9rem;margin-top:3px;font-variant-numeric:tabular-nums}
+.cards p{color:var(--soft);font-size:.98rem;line-height:1.42;margin-top:6px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin-top:10px;padding-inline:18px}
+
 @media (max-width:800px){
-  .hero .wrap,.grew,.offer,.you{grid-template-columns:1fr}
-  .stage,.stage:nth-of-type(even){grid-template-columns:1fr}
-  .stage:nth-of-type(even) .screen{order:0}
+  .hero .wrap,.grew,.product,.two,.said,.steps{grid-template-columns:1fr}
+  .pile{max-width:360px}.pile .box>div{width:166px;height:228px}.pile .front{padding:15px 13px}.pile .front b{font-size:1.5rem}.pile .front em{font-size:.78rem;margin-top:8px}.pile .front div{font-size:.72rem;gap:7px}.pile .front img{width:34px;height:34px}.pile .side{width:34px;left:-34px}.pile .side span{font-size:.74rem}
+  .said figure{grid-template-columns:118px 1fr}
+  .one{grid-template-columns:1fr;gap:18px}.one img{width:100%}
+  .cards{grid-template-columns:1fr 1fr;gap:12px}.cards li,.cards li:nth-child(n+9){grid-column:auto}.cards li:last-child{grid-column:1/3}.cards div{padding:11px 12px 14px}.cards b{font-size:1rem}.cards p{font-size:.93rem}
+  .picks{grid-template-columns:repeat(6,1fr)}
   .btn{display:block}
   .cta{justify-items:stretch}
-  .card{order:-1}
-  .mods{columns:1}
   .bars{height:240px}.bars li{height:calc(var(--n)/70000*200px + 2px)}
   .months span:nth-child(even){visibility:hidden}
   .bars li b{font-size:.8rem}
@@ -161,23 +198,91 @@ footer .wrap{display:grid;gap:8px}
   .bar.on{display:block}
   footer{padding-bottom:120px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.strip ul{animation:none}}
 </style>
 </head>
 <body>
+<div class="notice">Full refund within 14 days. Yours for life.</div>
 <header class="top"><div class="wrap"><b>Atlas Course</b><a href="#inside">What's inside</a></div></header>
 <main>
 <section class="hero"><div class="wrap">
   <div>
-    <h1>Go from nobody watching to a <span class="nb">jiu-jitsu</span> page people follow</h1>
-    <p class="lead">The step-by-step course from a guy who hit 93,000 followers as a white belt. 11 short video modules, made only for jiu-jitsu pages.</p>
+    <h1>Turn your <span class="nb">jiu-jitsu</span> page into one people <b>follow</b></h1>
+    <p class="lead">A video course from a guy who hit 93,000 followers as a white belt.</p>
     <a class="btn" data-buy>Get the course for $97</a>
-    <p class="small">Pay once, keep it for life. Full refund within 14 days.<br>Tax may be added at checkout.</p>
+    <p class="small">11 modules. Pay once. Tax may be added at checkout.</p>
   </div>
-  <div class="box" aria-hidden="true"><div>
-    <div class="side"><span>ATLAS COURSE</span></div>
-    <div class="front"><b>Grow your jiu-jitsu page</b><em>11 video modules<br>with homework</em><div><img src="img/pfp.jpg" alt="">A video course<br>by Domo BJJ</div></div>
-  </div></div>
+  <div class="pile" aria-hidden="true"><img src="img/m4.jpg" alt=""><img src="img/m6.jpg" alt=""><img src="img/m9.jpg" alt=""><img src="img/m11.jpg" alt="">
+    <div class="box"><div>
+      <div class="side"><span>ATLAS COURSE</span></div>
+      <div class="front"><b>Grow your jiu-jitsu page</b><em>11 video modules<br>with homework</em><div><img src="img/pfp.jpg" alt="">A video course<br>by Domo BJJ</div></div>
+    </div></div>
+  </div>
+</div></section>
+
+<div class="strip" id="strip"><ul id="topics"></ul><button type="button" aria-label="Pause the moving text">II</button></div>
+
+<section id="buy"><div class="wrap">
+  <div class="mid"><h2>See inside the course</h2></div>
+  <div class="product">
+    <div>
+      <figure class="view"><img id="big" src="img/all.jpg" alt="Covers of all 11 modules" width="1088" height="612"><p id="cap" aria-live="polite"></p></figure>
+      <div class="picks" id="picks"></div>
+    </div>
+    <div class="card">
+    <h3>The Atlas Course</h3>
+    <p class="price">$97 <small>one time</small></p>
+    <ul>
+      <li>11 video modules, almost 3 hours</li>
+      <li>Homework for each one, checked before you move on</li>
+      <li>Six video styles to copy</li>
+      <li>The free creator Discord</li>
+    </ul>
+    <a class="btn" data-buy>Get the course for $97</a>
+    <div class="trust">
+      <div><b>14-day refund</b><span>Email me and get it all back</span></div>
+      <div><b>Yours for life</b><span>One payment, no subscription</span></div>
+      <div><b>Access opened by hand</b><span>Join the Discord and message me</span></div>
+      <div><b>Secure checkout</b><span>By Stripe. Tax may be added</span></div>
+    </div>
+    <p class="small">1-on-1 coaching isn't included.</p>
+  </div>
+  </div>
+</div></section>
+
+<section class="panel" id="inside"><div class="wrap">
+  <div class="mid"><h2>Nobody watching your reels?</h2><p class="lead">Open your insights and look at the graph. It shows you what to fix.</p></div>
+  <div class="two">
+    <figure><svg viewBox="0 0 480 230" role="img" aria-label="A graph that drops right away, then stays flat"><g stroke="#1d3263" stroke-width="1"><path d="M60 30H450M60 105H450M60 180H450"/></g><g fill="#92a4c8" font-family="Barlow,sans-serif" font-size="15" font-weight="600"><text x="12" y="35">100%</text><text x="20" y="110">50%</text><text x="60" y="208">Start</text><text x="418" y="208">End</text></g><path d="M62 32 C70 90 76 118 96 122 C180 128 300 130 446 136" fill="none" stroke="#ff5cc0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption><h3>It drops, then goes flat</h3><p>Your hook is the problem. The people who stayed liked the rest, so change the opening and keep the video.</p></figcaption></figure>
+    <figure><svg viewBox="0 0 480 230" role="img" aria-label="A graph that slides down the whole way"><g stroke="#1d3263" stroke-width="1"><path d="M60 30H450M60 105H450M60 180H450"/></g><g fill="#92a4c8" font-family="Barlow,sans-serif" font-size="15" font-weight="600"><text x="12" y="35">100%</text><text x="20" y="110">50%</text><text x="60" y="208">Start</text><text x="418" y="208">End</text></g><path d="M62 32 C150 62 200 84 260 112 C330 142 390 160 446 172" fill="none" stroke="#ff5cc0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><figcaption><h3>It slides down the whole way</h3><p>Your topic is the problem. People kept leaving because they didn't care enough, so pick something more useful.</p></figcaption></figure>
+  </div>
+  <div class="one"><img src="img/m2.jpg" alt="Module 2 cover" width="640" height="360" loading="lazy"><div><h3>That's a piece of one lesson</h3><p>Module 2 shows you six of these graphs. It's 4 minutes long.</p><a class="btn" data-buy>Get the course for $97</a></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="mid"><h2>What clients say</h2></div>
+  <div class="said">
+    <figure><video src="img/t-rob.mp4" poster="img/t-rob.jpg" controls playsinline preload="none" aria-label="Rob's review"></video><figcaption><blockquote>"All the modules in the course, super, super helpful."</blockquote><b>Rob</b><br><span class="small">@robhoughton.bjj</span></figcaption></figure>
+    <figure><video src="img/t-lucas.mp4" poster="img/t-lucas.jpg" controls playsinline preload="none" aria-label="Lucas's review"></video><figcaption><blockquote>"All the course modules were super helpful."</blockquote><b>Lucas</b><br><span class="small">@lucasjamesbjj</span></figcaption></figure>
+    <figure><video src="img/t-dulin.mp4" poster="img/t-dulin.jpg" controls playsinline preload="none" aria-label="Artur's review"></video><figcaption><blockquote>"He also taught me how to sell digital products."</blockquote><b>Artur</b><br><span class="small">@dulin.bjj</span></figcaption></figure>
+  </div>
+  <div class="rail" id="results" tabindex="0" role="group" aria-label="Client results"></div>
+  <p class="small note">Everyone here is a 1-on-1 coaching client, so they had my personal help as well as the lessons. Their follower and income numbers aren't typical or promised. Yours depend on your work and your starting point.</p>
+</div></section>
+
+<section class="panel"><div class="wrap">
+  <div class="mid"><h2>One module. Then go post.</h2></div>
+  <ol class="steps">
+    <li><img src="img/s2.jpg" alt="" loading="lazy"><div><h3>Watch a module</h3><p>The shortest is 4 minutes. The longest is 28.</p></div></li>
+    <li><img src="img/s6.jpg" alt="" loading="lazy"><div><h3>Do the homework</h3><p>Fix your bio. Test a reel. Post a video in one of the six styles.</p></div></li>
+    <li><img src="img/m5.jpg" alt="" loading="lazy" style="object-position:center"><div><h3>Unlock the next one</h3><p>Post your homework in the Discord. Once it passes, the next module opens.</p></div></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <div class="mid"><h2>What's in each module</h2><p class="lead">Almost 3 hours in total.</p></div>
+  <ol class="cards" id="modules"></ol>
+  <div class="cta"><a class="btn" data-buy>Get the course for $97</a></div>
 </div></section>
 
 <section class="panel"><div class="wrap grew">
@@ -194,66 +299,8 @@ footer .wrap{display:grid;gap:8px}
   </figure>
 </div></section>
 
-<section><div class="wrap">
-  <h2>Does this sound like you?</h2>
-  <ul class="you">
-    <li><b>"I don't know what to post."</b><span>Module 6 gives you six video styles to copy.</span></li>
-    <li><b>"I post, but nobody watches."</b><span>Module 2 shows you the second people leave, and why.</span></li>
-    <li><b>"Editing takes me forever."</b><span>Module 3 covers the few CapCut edits you really need.</span></li>
-    <li><b>"I'm only a white belt."</b><span>So was I. Module 11 covers what you can sell at any belt.</span></li>
-  </ul>
-</div></section>
-
-<section class="panel" id="inside"><div class="wrap">
-  <div class="mid"><h2>What you'll learn inside</h2><p class="lead">These are real screens from the lessons.</p></div>
-  <div class="stage"><div><p class="n">Step 1</p><h3>Fix your page so people follow</h3><ul class="dots"><li>Write a bio that says why to follow you</li><li>Get found when people search for jiu-jitsu</li><li>Read a retention graph and spot what went wrong</li></ul></div>
-    <figure class="screen"><img src="img/s1.jpg" alt="Lesson slide showing six retention graphs: bad hook, bad ending, bad value, bad moment, bad video and ideal video" loading="lazy"><figcaption>Module 2: Understanding Your Insights</figcaption></figure></div>
-  <div class="stage"><div><p class="n">Step 2</p><h3>Make videos people watch</h3><ul class="dots"><li>Copy six jiu-jitsu video styles, from filming to editing</li><li>Test ideas on people who don't follow you yet</li><li>Keep posting when a video flops</li></ul></div>
-    <figure class="screen"><img src="img/s2.jpg" alt="Lesson slide listing four ways to use trial reels" loading="lazy"><figcaption>Module 4: Trial Reels</figcaption></figure></div>
-  <div class="stage"><div><p class="n">Step 3</p><h3>Turn viewers into a list of leads</h3><ul class="dots"><li>Set up a free guide people want</li><li>Send it by DM when someone comments a word</li><li>Say hello to new followers automatically</li></ul></div>
-    <figure class="screen"><img src="img/s3.jpg" alt="Lesson screen showing an automatic welcome message being built in ManyChat" loading="lazy"><figcaption>Module 8: Selling with ManyChat</figcaption></figure></div>
-  <div class="stage"><div><p class="n">Step 4</p><h3>Sell something of your own</h3><ul class="dots"><li>Choose what to sell at your belt level</li><li>Set up your three pinned posts like a shop window</li><li>Make content that sends people to your product</li></ul></div>
-    <figure class="screen"><img src="img/s4.jpg" alt="Lesson slide on selling instructionals as a lower belt" loading="lazy"><figcaption>Module 11: What To Sell</figcaption></figure></div>
-  <div class="cta"><a class="btn" data-buy>Get the course for $97</a></div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>People I've coached, before and after</h2>
-  <div class="rail" id="results" tabindex="0" role="group" aria-label="Client results"></div>
-  <p class="small note">These are 1-on-1 coaching clients, so they had my personal help as well as the lessons. Their results aren't typical or promised. Yours depend on your work and your starting point.</p>
-</div></section>
-
-<section class="panel" id="buy"><div class="wrap offer">
-  <div class="vids">
-    <figure><video src="img/t-rob.mp4" poster="img/t-rob.jpg" controls playsinline preload="none" aria-label="Rob's review"></video><figcaption><blockquote>"All the modules in the course, super, super helpful."</blockquote>Rob, coaching client<br><span class="small">@robhoughton.bjj</span></figcaption></figure>
-    <figure><video src="img/t-lucas.mp4" poster="img/t-lucas.jpg" controls playsinline preload="none" aria-label="Lucas's review"></video><figcaption><blockquote>"All the course modules were super helpful."</blockquote>Lucas, coaching client<br><span class="small">@lucasjamesbjj</span></figcaption></figure>
-    <p class="small">The follower and income numbers in these videos are their own results from 1-on-1 coaching. They aren't typical or promised.</p>
-  </div>
-  <div class="card">
-    <h3>The Atlas Course</h3>
-    <p class="price">$97 <small>one time</small></p>
-    <ul>
-      <li>11 video modules, almost 3 hours</li>
-      <li>Homework for each one, checked before you move on</li>
-      <li>Six video styles to copy</li>
-      <li>The free creator Discord</li>
-      <li>Yours for life</li>
-      <li>Full refund within 14 days</li>
-    </ul>
-    <a class="btn" data-buy>Get the course for $97</a>
-    <p class="small">Secure checkout by Stripe. Tax may be added. 1-on-1 coaching isn't included.</p>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>The full curriculum</h2>
-  <ol class="mods" id="modules"></ol>
-  <div class="how"><h3>You unlock it by posting</h3><p>Watch a module, do the homework and post it in the Discord. Once it's checked and passes, the next module opens. That way you finish with a better page, not just notes.</p></div>
-  <div class="cta"><a class="btn" data-buy>Get the course for $97</a></div>
-</div></section>
-
-<section class="panel"><div class="wrap faq">
-  <h2>Questions</h2>
+<section><div class="wrap faq">
+  <h2>Good questions</h2>
   <details><summary>How do I get in after I pay?</summary><p>Join the Discord and message me your Discord name and the email you paid with. I open your access by hand, so it isn't instant.</p></details>
   <details><summary>Am I too much of a beginner?</summary><p>No. I made my first 93,000 followers as a white belt. The course also covers what to sell when you're a lower belt.</p></details>
   <details><summary>Do I have to show my face?</summary><p>Yes, plan on it. People follow people. Module 5 covers getting over that.</p></details>
@@ -289,7 +336,26 @@ const MODULES = [
   ['Lessons From My Page', '23:32', 'How I went from 100 to 70,000 followers in a year.'],
   ['Pinned Post Theory', '16:02', 'What each of your three pinned posts should do.'],
   ['What To Sell', '28:21', 'What sells at any belt, and how to get people to the page.']];
-document.getElementById('modules').innerHTML = MODULES.map(([name, time, what], i) => `<li><i>${i + 1}</i><b>${name}</b><time>${time}</time><p>${what}</p></li>`).join('');
+document.getElementById('modules').innerHTML = MODULES.map(([name, time, what], i) => `<li><img src="img/m${i + 1}.jpg" alt="" loading="lazy" width="640" height="360"><div><b>${i + 1}. ${name}</b><time>${time}</time><p>${what}</p></div></li>`).join('');
+
+const strip = document.getElementById('strip'), topics = ['Get found in search', 'Bios that get follows', 'Hooks', 'Trial reels', 'Six video styles', 'CapCut edits', 'Pinned posts', 'Free guides', 'Automatic DMs', 'What to sell'];
+document.getElementById('topics').innerHTML = [0, 1].map(copy => topics.map(t => `<li${copy ? ' aria-hidden="true"' : ''}>${t}</li>`).join('')).join('');
+strip.querySelector('button').onclick = e => {
+  const off = strip.classList.toggle('off');
+  e.target.textContent = off ? '▶' : 'II'; e.target.setAttribute('aria-label', (off ? 'Play' : 'Pause') + ' the moving text');
+};
+
+const LOOK = [['all', 'All 11 modules'], ['s1', 'Module 2: what your retention graph is telling you'], ['s2', 'Module 4: four ways to use trial reels'], ['s3', 'Module 8: a welcome message that sends itself'], ['s5', 'Module 9: how my page grew, month by month'], ['s4', 'Module 11: what to sell as a lower belt']];
+const picks = document.getElementById('picks');
+const look = n => {
+  const [file, text] = LOOK[n];
+  Object.assign(document.getElementById('big'), { src: `img/${file}.jpg`, alt: text });
+  document.getElementById('cap').textContent = text;
+  [...picks.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+};
+picks.innerHTML = LOOK.map(([file, text]) => `<button type="button" aria-label="Show ${text}"><img src="img/${file}.jpg" alt=""></button>`).join('');
+[...picks.children].forEach((b, i) => { b.onclick = () => look(i); });
+look(0);
 
 const GREW = [100, 500, 1000, 3000, 5000, 7000, 10000, 15000, 30000, 50000, 60000, 70000]; // the slide in Module 9
 document.getElementById('bars').innerHTML = GREW.map((n, i) => `<li style="--n:${n}" aria-label="${n.toLocaleString('en-US')}">${[0, 5, 8, 11].includes(i) ? `<b>${n < 1000 ? n : n / 1000 + 'K'}</b>` : ''}</li>`).join('');
