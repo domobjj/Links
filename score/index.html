@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page Score for jiu-jitsu creators</title>
+<meta name="description" content="10 questions about your jiu-jitsu page, and the first thing to fix.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://domobjj.com/score/">
+<link rel="icon" href="/book-a-call/img/pfp.jpg?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Barlow:wght@500;700&display=swap">
+<style>
+:root{--cyan:#22ccee;--line:#2b343c;--muted:#aab3bd;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:#000;color:#fff;font:500 19px/1.5 Barlow,system-ui,sans-serif;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+h1,h2,.num,.btn{font-family:Oswald,"Arial Narrow",Impact,sans-serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.5rem,11vw,4.2rem);text-transform:uppercase;font-weight:700}
+h2{font-size:clamp(1.6rem,6.4vw,2.2rem);font-weight:600}
+h1:focus,h2:focus{outline:none}
+p{margin-top:14px}.muted{color:var(--muted)}
+a{color:var(--cyan)}
+.btn{display:block;width:100%;margin-top:26px;padding:16px 20px;border:0;border-radius:6px;background:var(--cyan);color:#000;font-size:1.4rem;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}
+.btn:hover{background:#6fe2f7}
+:is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
+progress{appearance:none;-webkit-appearance:none;display:block;width:100%;height:8px;border:0;border-radius:4px;overflow:hidden;background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--cyan)}progress::-moz-progress-bar{background:var(--cyan)}
+.step{margin:12px 0 30px;color:var(--muted)}
+#why{min-height:3em}
+.answers{display:grid;gap:12px;margin-top:26px}
+.answers button{min-height:60px;padding:12px 18px;border:2px solid var(--line);border-radius:6px;background:#0e1216;color:#fff;font:700 1.15rem Barlow,sans-serif;text-align:left;cursor:pointer}
+.answers button:hover{border-color:var(--cyan)}
+.plain{margin-top:20px;padding:10px 0;min-height:44px;border:0;background:none;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer}
+.num{font-size:clamp(6rem,32vw,10rem);font-weight:700;color:var(--cyan);line-height:1}
+.num small{font-size:.28em;color:var(--muted)}
+.first{margin-top:34px;padding:22px;background:#0e1216;border:2px solid var(--cyan);border-radius:8px}
+.first h2{margin-top:4px}
+.next{margin-top:34px;padding:0;list-style:none}
+.next li{padding:18px 0;border-top:1px solid var(--line)}
+.ask{margin-top:34px;padding-top:28px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+  <h1 tabindex="-1">What's your page score?</h1>
+  <p>10 questions about your jiu-jitsu page. You get a score out of 100 and the first thing to fix. It takes about two minutes.</p>
+  <p class="muted">Open your Instagram next to this and answer honestly. Nothing you pick is saved or sent to me.</p>
+  <button class="btn" id="go">Start</button>
+</section>
+<section id="quiz" hidden>
+  <progress id="bar" max="10" value="0" aria-label="Questions answered"></progress>
+  <p class="step" id="step"></p>
+  <h2 id="q" tabindex="-1"></h2>
+  <p class="muted" id="why"></p>
+  <div class="answers"><button data-v="2">Yes</button><button data-v="1">Kind of</button><button data-v="0">No</button></div>
+  <button class="plain" id="back">Go back</button>
+</section>
+<section id="result" hidden>
+  <h2 tabindex="-1" id="rh">Your page score</h2>
+  <div class="num"><span id="n"></span><small> / 100</small></div>
+  <p id="say"></p>
+  <div class="first" id="first"></div>
+  <ul class="next" id="next"></ul>
+  <div class="ask">
+    <h2>Want me to fix it with you?</h2>
+    <p>I coach jiu-jitsu creators 1-on-1 for 6 months. Gain 5,000 followers or you don't pay.</p>
+    <a class="btn" href="/apply/?utm_source=page-score">See how it works</a>
+  </div>
+  <button class="plain" id="again">Take it again</button>
+</section>
+</main>
+<noscript><main><p>This page needs JavaScript turned on.</p></main></noscript>
+<script>
+const G = 'https://domobjj.gumroad.com/l/'
+// In the order they should be fixed. When two answers tie, the earlier one is the first fix.
+const Q = [
+  ['Could a stranger tell what you post about in 5 seconds?', 'Look at your bio and your last nine videos.', 'Make your page easy to understand', 'Say what people get and who it\'s for in your bio, then pin the three videos that show it.', 'profilefix', 'Profile Fix'],
+  ['Does each video help with one clear problem, make people laugh or tell a story?', 'If it does none of those, there\'s no reason to follow.', 'Give people a reason to follow', 'Before you film, finish this sentence: "After this video, they can ______."', 'gjcozu', 'Quadrant of Value'],
+  ['Do you have a series people come back for?', 'Same idea, new episode, with a day or part number.', 'Start one series', 'Pick one idea you could film ten times. Say the day number out loud every time.', 'seriesideas', '20 Series Ideas'],
+  ['Do your first 3 seconds say what the video is about?', 'Watch your last three without sound. Can you tell?', 'Fix your first 3 seconds', 'Start already in the position and name the problem. No "hey guys."', 'hooks', '24 Hooks'],
+  ['Did you post at least five times in the last seven days?', 'Count them.', 'Post more often', 'Decide what you\'re filming before you get to class, so you never have to think of something that night.', '30days', '30-Day Posting Plan'],
+  ['Can people see and hear everything clearly?', 'Your partner is in a different color, the light is good and your voice is loud enough.', 'Make it easier to see', 'Wear a different color from your partner and film against the plainest wall in the gym.', 'trvis', 'Coloring Chart'],
+  ['Do you film at almost every class you go to?', 'Even one short clip counts.', 'Film while you\'re already there', 'Film one move before class and one honest minute after it.', 'filminglist', 'One-Class Filming List'],
+  ['Do you check why a video did well or badly?', 'Watch time, shares and follows, not only views.', 'Look at your numbers once a week', 'Compare each video to your own last ten. Change one thing next time.', 'flopped', 'Why Your Video Flopped'],
+  ['Do you test new hooks or repost your best videos?', 'Trial reels, or the same video with a new first line.', 'Test your best videos again', 'Take your best video, change only the first 3 seconds and post it again.', 'ascdje', 'Trial Reels Method'],
+  ['Do you answer comments and message people back?', 'The ones telling you where they get stuck.', 'Talk to the people who comment', 'Answer every real comment today with a question about what they said.', 'dmscript', 'The DM Script'],
+]
+const score = a => a.reduce((s, v) => s + v, 0) * 5
+const fixes = a => Q.map((q, i) => i).filter(i => a[i] < 2).sort((x, y) => a[x] - a[y] || x - y).slice(0, 3)
+console.assert(Q.length === 10 && score(Array(10).fill(2)) === 100 && fixes([2,1,0,2,2,2,2,2,2,0]).join() === '2,9,1' && !fixes(Array(10).fill(2)).length, 'page score is broken')
+
+const $ = id => document.getElementById(id)
+let a = []
+function show(id) {
+  for (const s of ['start', 'quiz', 'result']) $(s).hidden = s !== id
+  scrollTo(0, 0)
+}
+function ask() {
+  const i = a.length
+  show('quiz')
+  $('bar').value = i
+  $('step').textContent = `Question ${i + 1} of 10`
+  $('q').textContent = Q[i][0]
+  $('why').textContent = Q[i][1]
+  $('q').focus()
+}
+const link = i => `<a href="${G}${Q[i][4]}?utm_source=page-score">Free guide: ${Q[i][5]}</a>`
+function finish() {
+  const s = score(a), f = fixes(a)
+  $('n').textContent = s
+  $('say').textContent = s === 100 ? 'You\'re doing all ten. Keep going and don\'t change what\'s working.'
+    : s >= 75 ? 'Your page is in good shape. Fix this one thing next.'
+    : s >= 45 ? 'You\'ve got something to work with. Start with this one thing.'
+    : 'Lots of room to grow, and that\'s good news. Start with this one thing and ignore the rest for now.'
+  $('first').hidden = !f.length
+  if (f.length) $('first').innerHTML = `<p class="muted" style="margin:0">Fix this first</p><h2>${Q[f[0]][2]}</h2><p>${Q[f[0]][3]}</p><p>${link(f[0])}</p>`
+  $('next').innerHTML = f.slice(1).map(i => `<li><strong>Then: ${Q[i][2]}</strong><p>${Q[i][3]}</p><p>${link(i)}</p></li>`).join('')
+  show('result')
+  $('rh').focus()
+}
+$('go').onclick = $('again').onclick = () => { a = []; ask() }
+$('back').onclick = () => { if (a.length) { a.pop(); ask() } else show('start') }
+document.querySelector('.answers').onclick = e => {
+  if (!e.target.dataset.v) return
+  a.push(+e.target.dataset.v)
+  a.length < 10 ? ask() : finish()
+}
+</script>
+</body>
+</html>
