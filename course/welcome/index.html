@@ -156,10 +156,29 @@ footer .wrap{display:grid;gap:8px}
   footer{padding-bottom:120px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<main><section><div class="wrap">
+<main>
+<section id="auto" hidden><div class="wrap">
+  <h1 id="title">You're in. Getting your invite…</h1>
+  <div id="join" hidden>
+    <p class="lead">This invite is only for you and works once. It opens the course as soon as you join.</p>
+    <p style="margin-top:28px"><a class="btn" id="invite">Join the Discord</a></p>
+    <form id="member" style="margin-top:48px;max-width:460px">
+      <h3>Already in my Discord?</h3>
+      <label for="name" style="display:block;margin:8px 0 12px">Don't use the invite. Type your Discord username and I'll open the course on your account.</label>
+      <input id="name" required maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="username" style="width:100%;padding:15px 18px;border-radius:12px;border:1px solid #3a62b5;background:var(--panel);color:#fff;font:600 1.05rem var(--body);margin-bottom:12px">
+      <button class="btn" style="border:0;font-family:inherit;cursor:pointer">Open the course</button>
+      <p id="msg" role="status" style="margin-top:12px"></p>
+    </form>
+  </div>
+  <div id="open" hidden><p class="lead">Your account has the course now.</p><p style="margin-top:28px"><a class="btn" href="https://discord.com/channels/1352721460120125441/1584799328306724874">Open the course in Discord</a></p></div>
+  <p class="lead" style="margin-top:48px">Bought by January 10? Send your Instagram name to <a href="https://ig.me/m/domo.bjj2">@domo.bjj2</a> for your profile review.</p>
+  <p class="small note">Something not working? Email domo@domobjj.com.</p>
+</div></section>
+<section id="hand"><div class="wrap">
   <h1>You're in. Two things left.</h1>
   <p class="lead">I open your access by hand, so I need to know who you are on Discord.</p>
   <ol style="display:grid;gap:36px;margin-top:36px;max-width:560px">
@@ -168,5 +187,28 @@ footer .wrap{display:grid;gap:8px}
   </ol>
   <p class="small note">No Instagram? Email domo@domobjj.com instead.</p>
 </div></section></main>
+<script>
+// Stripe sends buyers here with ?session_id=. Without one, or if anything fails, the by-hand steps stay on the page.
+const $ = id => document.getElementById(id), sid = new URLSearchParams(location.search).get('session_id');
+const ask = username => fetch('https://iwmzwgtgvrbfyfbekler.supabase.co/functions/v1/course-access', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session_id: sid, username }) }).then(r => r.json());
+const byHand = () => { $('auto').hidden = true; $('hand').hidden = false; };
+const done = () => { $('title').textContent = "You're in. The course is open."; $('join').hidden = true; $('open').hidden = false; };
+if (sid) {
+  $('auto').hidden = false; $('hand').hidden = true;
+  ask().then(r => {
+    if (r.state === 'done') return done();
+    if (r.state !== 'invite') return byHand();
+    $('title').textContent = "You're in. Join the Discord."; $('invite').href = 'https://discord.gg/' + r.invite; $('join').hidden = false;
+  }).catch(byHand);
+}
+$('member').onsubmit = async e => {
+  e.preventDefault();
+  const b = e.target.querySelector('button'); b.disabled = true; $('msg').textContent = 'Checking…';
+  const r = await ask($('name').value).catch(() => ({}));
+  b.disabled = false;
+  if (r.state === 'done') return done();
+  $('msg').textContent = r.state === 'no_member' ? "I can't find that username in the Discord. Check the spelling, or use the invite above if you haven't joined." : r.state === 'used' ? 'Your invite was already used. Email domo@domobjj.com and I\'ll sort it out.' : 'That didn\'t work. Try again, or email domo@domobjj.com.';
+};
+</script>
 </body>
 </html>
