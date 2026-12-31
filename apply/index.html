@@ -174,6 +174,15 @@ footer .wrap{display:grid;gap:10px}
     <p class="muted small center" style="margin-top:18px">Individual results. They aren't typical or promised, and they took different amounts of time. Yours depend on your effort. *Current count, including growth after they left the program.</p>
   </div></section>
 
+  <section><div class="wrap">
+    <h2>Post Like a Full-Time Creator. Keep Your Job.</h2>
+    <p class="muted" style="margin-top:14px;max-width:60ch">You don't have to quit work or spend your nights editing. The system is built so you can post every day in under an hour, closer to 30 minutes once you have it down.</p>
+    <ul class="list" style="margin-top:26px">
+      <li><b>Know what to film</b><span>We plan what you post next, so you don't lose an hour deciding.</span></li>
+      <li><b>Skip the hours of editing</b><span>Drop your technique clip into a template and get the edit back.</span></li>
+      <li><b>Let the tools do the busywork</b><span>They upload your rolls, send your links and test your reels.</span></li></ul>
+  </div></section>
+
   <section id="proof"><div class="wrap">
     <h2>Hear It From Them</h2>
     <div class="vids" data-vids></div>
@@ -194,6 +203,7 @@ footer .wrap{display:grid;gap:10px}
     <div class="two">
       <div><h3>This is for you if</h3><ul class="marks">
         <li>You train hard and nobody online knows it</li>
+        <li>You have a job and can give this under an hour a day</li>
         <li>You want sponsors, students or sales from your page</li>
         <li>You'll post when you don't feel like it</li>
         <li>You can hear "that video was boring" and fix it</li></ul></div>
@@ -310,9 +320,9 @@ const QUESTIONS = [
   { id: 'belt', q: "What belt are you?", opts: ['White', 'Blue', 'Purple', 'Brown', 'Black', 'I train another combat sport'] },
   { id: 'instagram', q: "What's your Instagram handle?", help: "I look at your page before the call.", input: 'text' },
   { id: 'followers', q: "How many followers do you have?", opts: ['Under 500', '500 to 2,000', '2,000 to 5,000', '5,000 to 20,000', 'Over 20,000'] },
-  { id: 'posting', q: "How often do you post right now?", help: "Tell the truth.", opts: ['Every day', '3 to 5 times a week', 'Once or twice a week', 'When I feel like it', "I haven't started"] },
+  { id: 'posting', q: "How often do you post right now?", help: "Tell the truth. The goal is every day, in under an hour, without quitting your job.", opts: ['Every day', '3 to 5 times a week', 'Once or twice a week', 'When I feel like it', "I haven't started"] },
   { id: 'goal', q: "What do you want most from your page?", opts: ['A bigger following', 'Sponsors and brand deals', 'Sell my own product or coaching', 'More students at my gym', 'Get known as a competitor'] },
-  { id: 'blocker', q: "What's stopping you?", opts: ["I don't know what to post", 'I post, but nobody watches', "I can't stay consistent", 'Editing takes me forever', "I don't like being on camera"] },
+  { id: 'blocker', q: "What's stopping you?", help: "If it's time or editing, that's what the system is built to cut down.", opts: ["I don't know what to post", 'I post, but nobody watches', "I can't stay consistent", 'Editing takes me forever', "I don't like being on camera"] },
   { id: 'why_now', q: "Why now?", help: "One or two sentences. What happens if your page looks the same a year from now?", input: 'textarea' },
   { id: 'invest', q: "Coaching is $997, one time. If we're a fit, are you ready to invest?", opts: ["Yes, I'm ready", "No, I can't right now"], pass: ["Yes, I'm ready"] },
   { id: 'contact', q: "You're almost through. How do I reach you?", help: "I text every person who books. Use a number you check.", input: 'contact' },
