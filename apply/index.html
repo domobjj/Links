@@ -218,7 +218,8 @@ footer .wrap{display:grid;gap:10px}
         <li><b>Rolls Uploader</b><span>Your competition footage goes to YouTube automatically.</span></li>
         <li><b>DM automation tool</b><span>Someone comments a keyword and gets your link.</span></li>
         <li><b>Personalized media kit</b><span>What you send to sponsors.</span></li>
-        <li><b>Trial reels uploader</b><span>Tests new versions of your reels.</span></li></ul></div>
+        <li><b>Trial reels uploader</b><span>Tests new versions of your reels.</span></li></ul>
+        <p class="muted small" style="margin-top:14px">The tools run on your own Claude subscription, which you pay Claude for. We set them up together.</p></div>
     </div>
   </div></section>
 
@@ -278,7 +279,9 @@ footer .wrap{display:grid;gap:10px}
 <div data-view="no-fit" hidden><section><div class="wrap narrow stack">
   <h2 tabindex="-1">This Isn't the Right Fit Right Now.</h2>
   <p>Coaching only works if you can invest, show up and stay in touch. If that changes, apply again.</p>
-  <p>You can still start growing today. My free guide shows you how to come up with posts people actually want to follow.</p>
+  <p>Want to do it on your own? The course has the same lessons my coaching clients get. It's $97, with 14 days to get your money back.</p>
+  <a class="btn" href="/course/">See the $97 course</a>
+  <p>Or start for free. My guide shows you how to come up with posts people actually want to follow.</p>
   <a class="btn" href="https://domobjj.gumroad.com/l/gjcozu" target="_blank" rel="noopener">Get the free guide</a>
 </div></section></div>
 </main>
@@ -311,12 +314,12 @@ const QUESTIONS = [
   { id: 'goal', q: "What do you want most from your page?", opts: ['A bigger following', 'Sponsors and brand deals', 'Sell my own product or coaching', 'More students at my gym', 'Get known as a competitor'] },
   { id: 'blocker', q: "What's stopping you?", opts: ["I don't know what to post", 'I post, but nobody watches', "I can't stay consistent", 'Editing takes me forever', "I don't like being on camera"] },
   { id: 'why_now', q: "Why now?", help: "One or two sentences. What happens if your page looks the same a year from now?", input: 'textarea' },
-  { id: 'invest', q: "Coaching is $997, one time. If we're a fit, are you ready to invest?", opts: ["Yes, I'm ready", "No, I can't right now"], pass: "Yes, I'm ready" },
+  { id: 'invest', q: "Coaching is $997, one time. If we're a fit, are you ready to invest?", opts: ["Yes, I'm ready", "No, I can't right now"], pass: ["Yes, I'm ready"] },
   { id: 'contact', q: "You're almost through. How do I reach you?", help: "I text every person who books. Use a number you check.", input: 'contact' },
-  { id: 'show_up', q: "If you book a call, will you show up?", help: "I block 45 minutes for you. Someone else could have had that spot.", opts: ["I'll show up", "I don't want to get on a call"], pass: "I'll show up" },
-  { id: 'consent', q: "Can I text, call and email you about your application and coaching?", help: "Message and data rates may apply. Reply STOP to any text to opt out.", opts: ['Yes', 'No'], pass: 'Yes' }
+  { id: 'show_up', q: "If you book a call, will you show up?", help: "I block 45 minutes for you. Someone else could have had that spot.", opts: ["I'll show up", "I don't want to get on a call"], pass: ["I'll show up"] },
+  { id: 'consent', q: "Can I text, call and email you about your application and coaching?", help: "Message and data rates may apply. Reply STOP to any text to opt out.", opts: ['Yes', 'No'], pass: ['Yes'] }
 ];
-const fails = (question, answer) => 'pass' in question && answer !== question.pass;
+const fails = (question, answer) => 'pass' in question && !question.pass.includes(answer);
 const cleanHandle = s => s.trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[/?].*$/, '');
 const problem = {
   instagram: v => /^[A-Za-z0-9._]{1,30}$/.test(v) ? '' : 'Enter your handle, like @domo.bjj2.',
@@ -379,6 +382,7 @@ async function next() {
   if (fails(q, answers[q.id])) { location.hash = 'no-fit'; return; }
   if (step < QUESTIONS.length - 1) { step++; drawQuestion(); return; }
   document.querySelectorAll('.choice').forEach(b => b.disabled = true); // no double submit
+  $('.choices').after(el('p', { className: 'muted', role: 'status', textContent: 'Saving your answers...' })); // up to 12 seconds on slow internet
   await save(); location.hash = 'book';
 }
 
@@ -400,7 +404,7 @@ async function post(row) {
   if (!r.ok) throw Object.assign(new Error(r.status), { status: r.status });
 }
 /** The answers were refused, not lost on the way: save who they are, so he can still reach them. The new-lead alert goes out as usual. */
-const basics = (row, status) => ({ ...Object.fromEntries(['first_name', 'last_name', 'phone', 'email'].map(k => [k, String(row[k] || '').slice(0, 120)])),
+const basics = (row, status) => ({ consent: row.consent, ...Object.fromEntries(['first_name', 'last_name', 'phone', 'email'].map(k => [k, String(row[k] || '').slice(0, 120)])),
   instagram: String(row.instagram || '').slice(0, 30), why_now: `Their answers didn't save (error ${status}). Ask on the call.`, source: row.source });
 const refused = e => e.status >= 400 && e.status < 500 && ![408, 429].includes(e.status);
 
